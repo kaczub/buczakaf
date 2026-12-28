@@ -1,10 +1,21 @@
 .DS_Store
-**/.DS_Store
 
-# Design-process artifacts (impeccable skill), agent tooling and scratch previews.
-# Kept locally for the design workflow, but not published to GitHub.
+# Local tooling and design history
 .impeccable/
 .opencode/
-_preview-*.html
+.agents/
+.codex/
+AGENTS.md
 DESIGN.md
 PRODUCT.md
+/_preview-*
+
+# Originals and private attachments
+/Nowe foty/
+/.codex-attachments/
+
+# Local working tools (selection panel, previews) and selected copies
+/_selekcja*
+/Wybrane/
+
+/Pracownia/

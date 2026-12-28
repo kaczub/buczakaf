@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archiwum — buczakaf</title>
+    <meta
+      name="description"
+      content="Fotografia koncertowa i reportażowa — buczakaf, Jarosław. Koncerty, festiwale i sesje od 2024 roku, zawsze blisko sceny."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="buczakaf" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Archiwum — buczakaf" />
+    <meta
+      property="og:description"
+      content="Fotografia koncertowa i reportażowa z Jarosławia. Koncerty, festiwale i sesje od 2024 roku."
+    />
+    <meta property="og:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg" />
+    <meta property="og:url" content="https://kaczub.github.io/buczakaf/archiwum.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Archiwum — buczakaf" />
+    <meta name="twitter:description" content="Fotografia koncertowa i reportażowa z Jarosławia." />
+    <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg" />
+    <link rel="canonical" href="https://kaczub.github.io/buczakaf/archiwum.html" />
+    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <script>
+      try {
+        if (localStorage.getItem("site-theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/archive-accent.css" />
+  </head>
+  <body data-page="archive">
+    <script src="js/logo.js"></script>
+    <script src="js/intro.js"></script>
+    <a class="skip" href="#main" data-i18n="skipToContent">Przejdź do treści</a>
+    <div class="app">
+      <header class="side">
+        <a class="brand" href="index.html" aria-label="buczakaf">buczakaf</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="menu" id="site-menu">
+          <nav class="nav" aria-label="Portfolio">
+            <a href="index.html#koncerty" data-i18n="concerts">koncerty</a>
+            <a href="index.html#wydarzenia" data-i18n="events">wydarzenia</a>
+            <a aria-current="page" href="archiwum.html" data-i18n="archive">archiwum</a>
+          </nav>
+          <div class="meta">
+            <a href="o-mnie.html" data-i18n="navAbout">o mnie</a>
+            <a href="kontakt.html" data-i18n="navContact">kontakt</a>
+            <div class="controls">
+              <button id="mode">plansza</button>
+              <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
+              <button class="theme" id="theme" aria-label="Przełącz motyw"></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="sheet" id="main" aria-label="Portfolio" tabindex="-1">
+        <div id="albums"></div>
+        <div class="archive-accent" aria-hidden="true">
+          <img
+            src="https://i.pinimg.com/originals/b4/32/48/b4324850a88409aaf33ac2528ec7d55b.gif"
+            alt=""
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <div class="filters" hidden>
+          <a href="#archiwum" data-i18n="backAlbums">← albumy</a>
+          <strong id="albumName"></strong>
+          <select id="artist" aria-label="Artysta" data-i18n-aria-label="artistNavLabel">
+            <option value="" data-i18n="everyArtist">Wszyscy artyści</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+      </main>
+      <section id="board" hidden>
+        <div id="plane"></div>
+        <footer>
+          <span id="hint" data-i18n="drag">przeciągnij</span
+          ><button id="minus" data-i18n-aria-label="minus">−</button
+          ><button id="plus" data-i18n-aria-label="plus">+</button>
+        </footer>
+      </section>
+    </div>
+    <dialog id="viewer" data-i18n-aria-label="lightboxLabel" aria-label="Przeglądanie zdjęć">
+      <button id="back" data-i18n="grid">← siatka</button>
+      <section class="stage" id="stage">
+        <button
+          class="shot"
+          id="open"
+          type="button"
+          data-i18n-aria-label="photoOpenLabel"
+          aria-label="Powiększ zdjęcie"
+        >
+          <img id="photo" alt="" hidden />
+        </button>
+        <div class="cap">
+          <span class="title" id="title"></span><span class="count" id="count">00 / 00</span>
+        </div>
+        <button
+          class="arrow prev"
+          id="prev"
+          type="button"
+          data-i18n-aria-label="lightboxPrevLabel"
+          aria-label="Poprzednie zdjęcie"
+        >
+          ←</button
+        ><button
+          class="arrow next"
+          id="next"
+          type="button"
+          data-i18n-aria-label="lightboxNextLabel"
+          aria-label="Następne zdjęcie"
+        >
+          →
+        </button>
+      </section>
+      <aside class="rail" id="rail" data-i18n-aria-label="thumbnails" aria-label="Miniatury zdjęć"></aside>
+    </dialog>
+
+    <dialog id="box" data-i18n-aria-label="lightboxImageAlt" aria-label="Powiększone zdjęcie">
+      <button
+        class="ctl x"
+        id="close"
+        data-i18n="lightboxCloseLabel"
+        type="button"
+        data-i18n-aria-label="lightboxCloseLabel"
+        aria-label="Zamknij"
+      >
+        zamknij</button
+      ><button
+        class="ctl p"
+        id="bprev"
+        type="button"
+        data-i18n-aria-label="lightboxPrevLabel"
+        aria-label="Poprzednie zdjęcie"
+      >
+        ←
+      </button>
+      <figure class="zoom">
+        <img id="big" alt="" />
+        <figcaption id="bigcap"></figcaption>
+      </figure>
+      <button
+        class="ctl n"
+        id="bnext"
+        type="button"
+        data-i18n-aria-label="lightboxNextLabel"
+        aria-label="Następne zdjęcie"
+      >
+        →
+      </button>
+    </dialog>
+
+    <script src="js/selection.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/archive.js"></script>
+    <script src="js/albums.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/gallery.js"></script>
+  </body>
+</html>

@@ -1,75 +1,31 @@
-
-
-/* ─── Split into two columns, balancing height ────────────── */
-(function splitGrid() {
-  document.querySelectorAll('.gallery-grid').forEach((grid) => {
-    const items = [...grid.children].filter((el) => el.matches('.photo'));
-    if (items.length < 2) return;
-
-    const colA = document.createElement('div');
-    colA.className = 'gallery-col';
-    const colB = document.createElement('div');
-    colB.className = 'gallery-col';
-    let hA = 0;
-    let hB = 0;
-
-    items.forEach((el) => {
-      const img = el.querySelector('img');
-      const w = Number(img?.getAttribute('width')) || 1;
-      const h = Number(img?.getAttribute('height')) || 1;
-      const ratio = h / w;
-      el.dataset.ratio = ratio;
-
-      if (hA <= hB) {
-        colA.appendChild(el);
-        hA += ratio;
-      } else {
-        colB.appendChild(el);
-        hB += ratio;
-      }
-    });
-
-    grid.replaceChildren(colA, colB);
-  });
-})();
-
-/* ─── Back to top ──────────────────────────────────────────── */
-const backTop = document.querySelector('.back-top');
-if (backTop) {
-  window.addEventListener('scroll', () => {
-    backTop.classList.toggle('visible', window.scrollY > 300);
-  });
-  backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
-/* ─── Language switcher ────────────────────────────────────── */
 const translations = {
+  archive: { metaTitle: { pl: "Archiwum — buczakaf", en: "Archive — buczakaf" } },
   common: {
+    concerts: { pl: "koncerty", en: "concerts" },
+    events: { pl: "wydarzenia", en: "events" },
+    archive: { pl: "archiwum", en: "archive" },
+    grid: { pl: "← siatka", en: "← grid" },
+    thumbnails: { pl: "Miniatury zdjęć", en: "Thumbnails" },
+    backAlbums: { pl: "← albumy", en: "← albums" },
+    everyArtist: { pl: "Wszyscy artyści", en: "All artists" },
+    drag: { pl: "przeciągnij", en: "drag to explore" },
+    minus: { pl: "Pomniejsz", en: "Zoom out" },
+    plus: { pl: "Powiększ", en: "Zoom in" },
     metaTitle: {
       pl: "buczakaf — Fotograf",
       en: "buczakaf — Photographer",
     },
-    navPortfolio: { pl: "Portfolio", en: "Portfolio" },
     navAbout: { pl: "O mnie", en: "About" },
-    photographerLabel: { pl: "Fotograf", en: "Photographer" },
-    footerCopyright: { pl: "&copy; 2026 buczakaf.", en: "&copy; 2026 buczakaf." },
     langSwitcherLabel: { pl: "Przełącznik języka", en: "Language switcher" },
-    menuOpenLabel: { pl: "Otwórz menu", en: "Open menu" },
-    menuCloseLabel: { pl: "Zamknij menu", en: "Close menu" },
-    backToTopLabel: { pl: "Wróć na górę", en: "Back to top" },
     lightboxImageAlt: { pl: "Powiększone zdjęcie", en: "Enlarged image" },
     lightboxCloseLabel: { pl: "Zamknij", en: "Close" },
     lightboxPrevLabel: { pl: "Poprzednie", en: "Previous" },
     lightboxNextLabel: { pl: "Następne", en: "Next" },
     navContact: { pl: "Kontakt", en: "Contact" },
     skipToContent: { pl: "Przejdź do treści", en: "Skip to content" },
-    mainNavLabel: { pl: "Główna nawigacja", en: "Main navigation" },
-    filterGroupLabel: { pl: "Filtruj według wydarzenia", en: "Filter by event" },
-    filterTriggerLabel: { pl: "Wydarzenie", en: "Event" },
     artistNavLabel: { pl: "Artyści", en: "Artists" },
     photoOpenLabel: { pl: "Powiększ zdjęcie", en: "Enlarge photo" },
     lightboxLabel: { pl: "Podgląd zdjęcia", en: "Image viewer" },
-    lightboxLoadingLabel: { pl: "Wczytywanie…", en: "Loading…" },
   },
   home: {
     metaTitle: {
@@ -80,38 +36,6 @@ const translations = {
       pl: "Fotografia koncertowa i reportażowa — buczakaf, Jarosław. Koncerty, festiwale i sesje od 2024 roku, zawsze blisko sceny.",
       en: "Concert and documentary photography — buczakaf, Jarosław. Concerts, festivals and sessions since 2024, always close to the stage.",
     },
-    heroTitle: { pl: "Fotografia koncertowa i reportażowa", en: "Concert & documentary photography" },
-    heroMeta: {
-      pl: "Jarosław / od 2024 / koncerty · reportaż",
-      en: "Jarosław / since 2024 / concerts · documentary",
-    },
-    heroContactCta: { pl: "Napisz do mnie", en: "Get in touch" },
-    viewAll: { pl: "Zobacz wszystkie", en: "View all" },
-    filterAll: { pl: "Wszystkie", en: "All" },
-    filterRnR: { pl: "Rock' n' Ryk 2026", en: "Rock' n' Ryk 2026" },
-    filterJuwenalia: { pl: "Juwenalia Jarosław 2026", en: "Juwenalia Jarosław 2026" },
-    filterDni2026: { pl: "Dni Jarosławia 2026", en: "Dni Jarosławia 2026" },
-    filterSesja: { pl: "Sesje", en: "Sessions" },
-    featuredTitle: { pl: "Najlepsze", en: "Featured" },
-    featuredCta: { pl: "Zobacz najlepsze", en: "See the featured work" },
-    latestCta: { pl: "Zobacz ostatnie prace", en: "See the latest work" },
-    featuredSubtitle: { pl: "Wybór najlepszych kadrów", en: "A selection of my best shots" },
-    archiveTitle: { pl: "Wszystkie prace", en: "All work" },
-    archiveSubtitle: { pl: "Wybór według wydarzenia", en: "Browse by event" },
-    archiveCtaText: {
-      pl: "Pełne relacje z koncertów, festiwali i sesji.",
-      en: "Full coverage of concerts, festivals and sessions.",
-    },
-    archiveCta: { pl: "Zobacz wszystkie prace", en: "View all work" },
-    workCtaContact: { pl: "Napisz do mnie", en: "Get in touch" },
-    archiveCollapse: { pl: "Zwiń archiwum", en: "Collapse archive" },
-    artistFestiwal: { pl: "Festiwal", en: "Festival" },
-    eventNameRnR: { pl: "Rock' n' Ryk 2026", en: "Rock' n' Ryk 2026" },
-    eventNameDniJaroslawia2026: { pl: "Dni Jarosławia 2026", en: "Dni Jarosławia 2026" },
-    eventNameSesja: { pl: "Sesje — Medeis 2025", en: "Sessions — Medeis 2025" },
-    eventNameSesja2026: { pl: "Sesje — Medeis 2026", en: "Sessions — Medeis 2026" },
-    eventNameJuwenalia: { pl: "Juwenalia Jarosław 2026", en: "Juwenalia Jarosław 2026" },
-
   },
   contact: {
     metaTitle: {
@@ -122,15 +46,15 @@ const translations = {
       pl: "Kontakt z buczakaf — fotografem koncertowym z Jarosławia. Instagram @buczakaf i email buczakaf@gmail.com.",
       en: "Contact buczakaf — concert photographer from Jarosław. Instagram @buczakaf and email buczakaf@gmail.com.",
     },
-    contactPageKicker: { pl: "Kontakt", en: "Contact" },
-    contactPageTitle: { pl: "Napisz do mnie", en: "Contact me" },
-    contactIntro: {
-      pl: "Postaram się odpowiedzieć jak najszybciej.",
-      en: "I'll reply as soon as I can.",
+    contactBrief: {
+      pl: "Planujesz koncert lub wydarzenie? Napisz, gdzie i kiedy się odbędzie oraz jakie zdjęcia masz na myśli.",
+      en: "Planning a concert or event? Let me know when and where it’s happening and what photos you have in mind.",
     },
-    contactIG: { pl: "Instagram", en: "Instagram" },
-    contactFB: { pl: "Facebook", en: "Facebook" },
-    contactEmail: { pl: "Email", en: "Email" },
+    contactReply: {
+      pl: "Postaram się odpowiedzieć jak najszybciej.",
+      en: "I’ll get back to you as soon as I can.",
+    },
+    contactPageTitle: { pl: "Napisz do mnie", en: "Contact me" },
   },
   about: {
     metaTitle: {
@@ -141,18 +65,26 @@ const translations = {
       pl: "O mnie — buczakaf. Fotograf koncertowy z Jarosławia: koncerty, festiwale, wydarzenia i sesje od kwietnia 2024 roku.",
       en: "About — buczakaf. Concert photographer from Jarosław: concerts, festivals, events and sessions since April 2024.",
     },
-    aboutHeader: { pl: "O mnie", en: "About" },
-    aboutKicker: {
-      pl: "Fotograf koncertowy",
-      en: "Concert photographer",
+    projects: { pl: "Wybrane realizacje i współprace", en: "Selected projects and collaborations" },
+    media: { pl: "Służba medialna na", en: "Media service at" },
+    band: { pl: "Współpraca z zespołem", en: "Collaboration with" },
+    invitation: {
+      pl: "Chcesz zdjęcia ze swojego koncertu, festiwalu lub wydarzenia?",
+      en: "Want photos from your concert, festival, or event?",
     },
+    write: { pl: "Napisz!", en: "Contact me!" },
+    aboutHeader: { pl: "O mnie", en: "About" },
     aboutP1: {
-      pl: "Cześć, mam na imię Kamil. Jestem pasjonatem fotografii, informatyki i muzyki oraz komputerowym geekiem. Zdjęcia robię od kwietnia 2024 roku, a moją największą pasją są koncerty i wydarzenia na żywo. To właśnie pod sceną najlepiej czuję energię kadru i potrafię złapać prawdziwe emocje chwili.",
-      en: "Hi, I'm Kamil. I'm passionate about photography, computer science, music, and I'm a total computer geek. I've been taking photos since April 2024, and my greatest passion is concerts and live events. It's under the stage where I feel the energy of the frame and capture the real emotions of the moment.",
+      pl: "Mam na imię Kamil. Lubię chodzić na koncerty, a jeszcze bardziej lubię wracać z nich ze zdjęciami.",
+      en: "I'm Kamil. I love going to gigs, and I love coming home with photos even more.",
     },
     aboutP2: {
-      pl: '<p class="about-events-head">Wydarzenia, które uwieczniłem:</p><ul class="about-list"><li>Dni Jarosławia (2025, 2026)</li><li><a href="https://www.instagram.com/juwenalia_pans_jaroslaw/" target="_blank" rel="noopener">III Jarosławskie Juwenalia PANS</a></li><li><a href="https://www.facebook.com/profile.php?id=61580775088060" target="_blank" rel="noopener">Rock\' n\' Ryk 2026</a></li><li><a href="https://www.facebook.com/mlodziezowy.podkarpacie/" target="_blank" rel="noopener">I Podkarpacki Festiwal Twórczości Młodzieżowej</a></li><li>Służba medialna na <a href="https://lednica.zhr.pl" target="_blank" rel="noopener">HSL Lednica</a></li><li>Stała współpraca z zespołem <a href="https://www.instagram.com/medeis_officiall/" target="_blank" rel="noopener">Medeis</a></li></ul><p class="about-cta">Chcesz zdjęcia ze swojego koncertu, festiwalu lub wydarzenia? <a href="kontakt.html">Napisz!</a></p>',
-      en: "<p class=\"about-events-head\">Events I've captured:</p><ul class=\"about-list\"><li>Dni Jarosławia (2025, 2026)</li><li><a href=\"https://www.instagram.com/juwenalia_pans_jaroslaw/\" target=\"_blank\" rel=\"noopener\">III Jarosławskie Juwenalia PANS</a></li><li><a href=\"https://www.facebook.com/profile.php?id=61580775088060\" target=\"_blank\" rel=\"noopener\">Rock' n' Ryk 2026</a></li><li><a href=\"https://www.facebook.com/mlodziezowy.podkarpacie/\" target=\"_blank\" rel=\"noopener\">I Podkarpacki Festiwal Twórczości Młodzieżowej</a></li><li>Media service at <a href=\"https://lednica.zhr.pl\" target=\"_blank\" rel=\"noopener\">HSL Lednica</a></li><li>Ongoing collaboration with <a href=\"https://www.instagram.com/medeis_officiall/\" target=\"_blank\" rel=\"noopener\">Medeis</a></li></ul><p class=\"about-cta\">Want photos from your concert, festival, or event? <a href=\"kontakt.html\">Contact me!</a></p>",
+      pl: "Zaczęło się na jednym z wyjazdów harcerskich, kiedy kolega pożyczył mi na chwilę aparat. Kilka miesięcy i sporo godzin na OLX później miałem już własny i zostałem fotografem drużyny.",
+      en: "It started on a Scout trip when a friend let me borrow his camera for a bit. A few months and many hours on OLX later, I had a camera of my own and became my troop’s photographer.",
+    },
+    aboutP3: {
+      pl: "Na pierwszy koncert z aparatem trafiłem dzięki znajomemu i jego zespołowi. Dziś fotografuję koncerty i inne wydarzenia, czyli wszędzie tam, gdzie ludzie mają coś ciekawszego do roboty niż pozowanie do zdjęć.",
+      en: "A friend and his band got me into shooting my first gig. These days I photograph concerts and other events, anywhere people have something more interesting to do than pose for photos.",
     },
     gearHeader: { pl: "Mój sprzęt", en: "My gear" },
     gearCamera: {
@@ -163,6 +95,7 @@ const translations = {
       pl: "Helios 58mm f/2",
       en: "Helios 58mm f/2",
     },
+    gearFlash: { pl: "Lampa błyskowa Godox TT350S", en: "Godox TT350S flash" },
     gearMac: { pl: "Mac Mini M4", en: "Mac Mini M4" },
     gearThinkPad: {
       pl: "ThinkPad T490",
@@ -170,12 +103,14 @@ const translations = {
     },
     workflowHeader: { pl: "Praca i edycja", en: "Work and editing" },
     workflowLightroom: { pl: "Lightroom Classic", en: "Lightroom Classic" },
-    workflowPhotoshop: { pl: "Photoshop", en: "Photoshop" },
   },
 };
 
 const pageKey = document.body?.dataset.page;
-const preferredLang = localStorage.getItem("site-lang") || document.documentElement.lang || "pl";
+let preferredLang = "pl";
+try {
+  if (localStorage.getItem("site-lang") === "en") preferredLang = "en";
+} catch {}
 
 function getTranslation(key, lang) {
   const pageTranslations = pageKey ? translations[pageKey] || {} : {};
@@ -184,7 +119,10 @@ function getTranslation(key, lang) {
 
 function applyLanguage(lang) {
   document.documentElement.lang = lang;
-  localStorage.setItem("site-lang", lang);
+  languageButton.textContent = lang === "en" ? "pl" : "en";
+  try {
+    localStorage.setItem("site-lang", lang);
+  } catch {}
 
   const titleText = getTranslation("metaTitle", lang);
   if (titleText) document.title = titleText;
@@ -201,9 +139,11 @@ function applyLanguage(lang) {
   });
 
   if (descriptionText) {
-    document.querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]').forEach((node) => {
-      node.setAttribute("content", descriptionText);
-    });
+    document
+      .querySelectorAll('meta[property="og:description"], meta[name="twitter:description"]')
+      .forEach((node) => {
+        node.setAttribute("content", descriptionText);
+      });
   }
 
   document.querySelectorAll('meta[property="og:locale"]').forEach((node) => {
@@ -216,503 +156,129 @@ function applyLanguage(lang) {
     if (value) node.textContent = value;
   });
 
-  document.querySelectorAll("[data-i18n-html]").forEach((node) => {
-    const key = node.dataset.i18nHtml;
-    const value = getTranslation(key, lang);
-    if (value) node.innerHTML = value;
-  });
-
   document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
     const key = node.dataset.i18nAriaLabel;
     const value = getTranslation(key, lang);
     if (value) node.setAttribute("aria-label", value);
   });
 
-  document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
-    const key = node.dataset.i18nAlt;
-    const value = getTranslation(key, lang);
-    if (value && !node.dataset.altOverride) node.setAttribute("alt", value);
-  });
-
-  document.querySelectorAll(".lang-btn").forEach((button) => {
-    const isActive = button.dataset.lang === lang;
-    button.classList.toggle("active", isActive);
-    button.setAttribute("aria-pressed", String(isActive));
-  });
-
-  updateNavToggleLabel();
-  document.dispatchEvent(new CustomEvent("site:langchange", { detail: { lang } }));
+  document.dispatchEvent(new CustomEvent("site:langchange"));
 }
-
-document.querySelectorAll(".lang-btn").forEach((button) => {
-  button.addEventListener("click", () => applyLanguage(button.dataset.lang));
-});
-
-const navToggle = document.querySelector(".nav-toggle");
-const mobileMenu = document.querySelector(".mobile-menu");
-
-function updateNavToggleLabel() {
-  if (!navToggle) return;
-
-  const isOpen = mobileMenu?.classList.contains("open");
-  const labelKey = isOpen ? "menuCloseLabel" : "menuOpenLabel";
-  const label = getTranslation(labelKey, document.documentElement.lang);
-
-  if (label) {
-    navToggle.setAttribute("aria-label", label);
-  }
-
-  navToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+const brand = document.querySelector(".brand");
+brand.innerHTML = `
+  <svg aria-hidden="true" viewBox="0 0 350 126">
+    <g class="signature" style="--frame:0">${LOGO_MARKS[0]}</g>
+    <g class="signature" style="--frame:1" transform="translate(-12 1) scale(1.11 .98)">${LOGO_MARKS[2]}</g>
+    <g class="signature" style="--frame:2" transform="translate(-3 -2) scale(1.02 1.04)">${LOGO_MARKS[6]}</g>
+  </svg>`;
+const themeButton = document.getElementById("theme");
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  const en = document.documentElement.lang === "en";
+  themeButton.setAttribute("aria-pressed", String(dark));
+  themeButton.setAttribute("aria-label", en ? "Dark mode" : "Tryb ciemny");
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#ffffff";
 }
-
-function closeMobileMenu() {
-  if (!mobileMenu) return;
-
-  mobileMenu.classList.remove("open");
-  document.body.classList.remove("menu-open");
-  updateNavToggleLabel();
-}
-
-if (navToggle && mobileMenu) {
-  navToggle.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const willOpen = !mobileMenu.classList.contains("open");
-
-    mobileMenu.classList.toggle("open", willOpen);
-    document.body.classList.toggle("menu-open", willOpen);
-    updateNavToggleLabel();
-  });
-
-  mobileMenu.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!mobileMenu.classList.contains("open")) return;
-    if (navToggle.contains(event.target)) return;
-    if (mobileMenu.contains(event.target)) return;
-    closeMobileMenu();
-  });
-
-  mobileMenu.querySelectorAll("a[href]").forEach((link) => {
-    link.addEventListener("click", () => {
-      closeMobileMenu();
-    });
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) {
-      closeMobileMenu();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      closeMobileMenu();
-    }
-  });
-}
-
+themeButton.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("site-theme", root.dataset.theme);
+  } catch {}
+  syncTheme();
+};
+document.addEventListener("site:langchange", syncTheme);
+const languageButton = document.getElementById("lang");
+languageButton.onclick = () => applyLanguage(document.documentElement.lang === "en" ? "pl" : "en");
 applyLanguage(preferredLang);
+document.querySelector(".skip").onclick = (event) => {
+  event.preventDefault();
+  document.querySelector("main").focus();
+};
 
-/* ─── (per-photo colour sampling removed — the photos carry their own colour) ─── */
+const side = document.querySelector(".side");
+const menuToggle = document.querySelector(".menu-toggle");
+const siteMenu = document.getElementById("site-menu");
+const mobileLayout = window.matchMedia("(max-width: 720px)");
 
-/* ─── Lightbox (gallery pages) ────────────────────────────── */
-const lightbox  = document.querySelector('.lightbox');
-const lbImg     = lightbox?.querySelector('img');
-const lbClose   = lightbox?.querySelector('.lb-close');
-const lbPrev    = lightbox?.querySelector('.lb-prev');
-const lbNext    = lightbox?.querySelector('.lb-next');
-const lbCounter = lightbox?.querySelector('.lb-counter');
-let photos = [];
-let current = 0;
-let lastFocused = null;
+const sideToggle = document.createElement("button");
+side.id = "sidebar";
+sideToggle.type = "button";
+sideToggle.className = "side-toggle";
+sideToggle.setAttribute("aria-controls", side.id);
+side.before(sideToggle);
 
-// Everything behind the modal. `inert` removes it from the tab order and the
-// accessibility tree, so screen-reader browse mode cannot leave the dialog.
-const backgroundRegions = ['.skip-link', '.navbar', '.mobile-menu', '.hero', '#main', '.site-footer', '.back-top']
-  .map((selector) => document.querySelector(selector))
-  .filter(Boolean);
-
-function setBackgroundInert(inert) {
-  backgroundRegions.forEach((el) => {
-    if (inert) el.setAttribute('inert', '');
-    else el.removeAttribute('inert');
-  });
+function syncSideToggle() {
+  const hidden = document.body.classList.contains("side-hidden");
+  const en = document.documentElement.lang === "en";
+  const label = hidden ? (en ? "Show menu" : "Pokaż menu") : (en ? "Hide menu" : "Ukryj menu");
+  sideToggle.title = label;
+  sideToggle.setAttribute("aria-label", label);
+  sideToggle.setAttribute("aria-expanded", String(!hidden));
 }
+sideToggle.onclick = () => {
+  document.body.classList.toggle("side-hidden");
+  syncSideToggle();
+};
+document.addEventListener("site:langchange", syncSideToggle);
+syncSideToggle();
 
-function rebuildPhotos() {
-  // Only images the visitor can actually see: skip filtered-out events
-  // (class) and any container hidden by the `hidden` attribute (archive).
-  photos = [...document.querySelectorAll('.gallery-grid .photo img')]
-    .filter((img) => !img.closest('.hidden') && !img.closest('[hidden]'));
+function setMenuOpen(open) {
+  if (!side || !menuToggle) return;
+  side.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
 }
-
-if (lightbox) {
-  rebuildPhotos();
-
-  document.addEventListener('click', (e) => {
-    const img = e.target.closest('.gallery-grid .photo img');
-    if (!img) return;
-    const idx = photos.indexOf(img);
-    if (idx !== -1) openLightbox(idx);
+if (side && menuToggle && siteMenu) {
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(!side.classList.contains("menu-open"));
   });
-
-  function showPhoto(i) {
-    current = i;
-    lightbox.classList.add('is-loading');
-    const source = photos[i];
-    lbImg.dataset.altOverride = "true";
-    lbImg.alt = source.alt || getTranslation("lightboxImageAlt", document.documentElement.lang) || "";
-    // Reuse the grid srcset so the viewer pulls a viewport-appropriate
-    // variant instead of always the 2000w original.
-    lbImg.srcset = source.getAttribute('srcset') || '';
-    lbImg.sizes = '92vw';
-    lbImg.src = source.src;
-    if (lbCounter) lbCounter.textContent = `${i + 1} / ${photos.length}`;
-  }
-
-  lbImg.addEventListener('load', () => lightbox.classList.remove('is-loading'));
-  lbImg.addEventListener('error', () => lightbox.classList.remove('is-loading'));
-
-  function openLightbox(i) {
-    lastFocused = document.activeElement;
-    showPhoto(i);
-    lightbox.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    setBackgroundInert(true);
-    lbClose.focus();
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
-    setBackgroundInert(false);
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-    lastFocused = null;
-  }
-
-  function stepLightbox(dir) {
-    showPhoto((current + dir + photos.length) % photos.length);
-  }
-
-  lbClose.addEventListener('click', closeLightbox);
-  lbPrev.addEventListener('click', () => stepLightbox(-1));
-  lbNext.addEventListener('click', () => stepLightbox(1));
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
+  siteMenu.addEventListener("click", (event) => {
+    if (event.target.closest("a, #mode")) setMenuOpen(false);
   });
-
-  document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape')      closeLightbox();
-    if (e.key === 'ArrowLeft')   stepLightbox(-1);
-    if (e.key === 'ArrowRight')  stepLightbox(1);
-    if (e.key === 'Tab') {
-      const focusables = [lbClose, lbPrev, lbNext];
-      const idx = focusables.indexOf(document.activeElement);
-      e.preventDefault();
-      if (e.shiftKey) {
-        focusables[(idx <= 0 ? focusables.length : idx) - 1].focus();
-      } else {
-        focusables[(idx + 1) % focusables.length].focus();
-      }
-    }
-  });
-
-  let touchStartX = 0;
-  lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  lightbox.addEventListener('touchend', (e) => {
-    if (!lightbox.classList.contains('open')) return;
-    const diff = touchStartX - e.changedTouches[0].screenX;
-    if (Math.abs(diff) > 50) stepLightbox(diff > 0 ? 1 : -1);
-  }, { passive: true });
-}
-
-/* ─── Gallery photos: keyboard operable, and named ────────── */
-;(function makePhotosInteractive() {
-  // Visible captions were removed, so a frame's name travels on data-artist and
-  // on its archive group's heading. That name labels the button, and is written
-  // to the image's alt so the lightbox and assistive-tech image lists read it.
-  function nameFor(el) {
-    const group = el.closest(".works-event") || el.closest("[data-artist]");
-    const artist = el.dataset.artist
-      || group?.querySelector(".works-artist")?.textContent.trim()
-      || group?.dataset.artist
-      || "";
-    const event = group?.querySelector(".works-event-name")?.textContent.trim() || "";
-    // "Medeis 2026" already names its session event; only join the two when the
-    // event adds something the artist name does not carry.
-    if (artist && event && !event.includes(artist) && !artist.includes(event)) {
-      return `${artist} — ${event}`;
-    }
-    return artist || event || "";
-  }
-
-  function applyNames() {
-    const base = getTranslation("photoOpenLabel", document.documentElement.lang) || "Powiększ zdjęcie";
-    document.querySelectorAll(".gallery-grid .photo").forEach((el) => {
-      const name = nameFor(el);
-      el.setAttribute("aria-label", name ? `${base}: ${name}` : base);
-
-      const img = el.querySelector("img");
-      if (img && name) img.alt = name;
-    });
-  }
-
-  document.querySelectorAll(".gallery-grid .photo").forEach((el) => {
-    el.setAttribute("role", "button");
-    el.tabIndex = 0;
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        el.querySelector("img")?.click();
-      }
-    });
-  });
-
-  applyNames();
-  document.addEventListener("site:langchange", applyNames);
-})();
-
-/* ─── Staggered photo reveal on gallery pages ─────────────── */
-const revealItems = [...document.querySelectorAll('.gallery-grid .photo')];
-
-if (revealItems.length) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'none';
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.02, rootMargin: '0px 0px -8% 0px' });
-
-  revealItems.forEach((el, i) => {
-    const delay = Math.min(i * 0.006, 0.07);
-    el.style.opacity = '0';
-    el.style.transform = 'translate3d(0, 8px, 0)';
-    el.style.transition = `opacity 0.15s ease ${delay}s, transform 0.18s ease ${delay}s`;
-    observer.observe(el);
-  });
-}
-
-/* ─── Event filter (homepage) ──────────────────────────────── */
-;(function initEventFilter() {
-  const events = [...document.querySelectorAll(".works-event")];
-  const filterTrigger = document.querySelector(".filter-trigger");
-  const filterPanel = document.getElementById("eventFilter");
-  const filterCurrent = document.querySelector(".filter-current");
-
-  // The mobile switcher mirrors whichever tab is active (and its language).
-  function syncFilterTrigger() {
-    if (!filterCurrent) return;
-    const active = document.querySelector(".filter-btn.active");
-    if (active) filterCurrent.textContent = active.textContent.trim();
-  }
-
-  function closeFilterMenu() {
-    if (!filterTrigger || !filterPanel) return;
-    filterTrigger.setAttribute("aria-expanded", "false");
-    filterPanel.classList.remove("open");
-  }
-
-  if (filterTrigger && filterPanel) {
-    filterTrigger.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const open = filterTrigger.getAttribute("aria-expanded") !== "true";
-      filterTrigger.setAttribute("aria-expanded", String(open));
-      filterPanel.classList.toggle("open", open);
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!filterPanel.classList.contains("open")) return;
-      if (filterTrigger.contains(event.target) || filterPanel.contains(event.target)) return;
-      closeFilterMenu();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeFilterMenu();
-    });
-  }
-
-  function applyFilter(filter) {
-    document.querySelectorAll(".filter-btn").forEach((b) => {
-      const on = b.dataset.filter === filter;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-
-    events.forEach((el) => {
-      const show = filter === "all" || el.dataset.event === filter;
-      el.classList.toggle("hidden", !show);
-      if (show) {
-        el.style.opacity = "0";
-        el.style.transform = "translate3d(0, 12px, 0)";
-        requestAnimationFrame(() => {
-          el.style.transition = "opacity 0.2s ease, transform 0.25s ease";
-          el.style.opacity = "1";
-          el.style.transform = "none";
-        });
-      }
-    });
-
-    if (typeof rebuildPhotos === "function") rebuildPhotos();
-    updateArtistNav(filter, events);
-
-    // Keep the URL in sync for every entry point (buttons, hero openers, deep links).
-    const hash = filter === "all" ? "#archiwum" : `#archiwum/${filter}`;
-    if (location.hash !== hash) history.replaceState(null, "", hash);
-
-    syncFilterTrigger();
-  }
-
-  document.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyFilter(btn.dataset.filter);
-      closeFilterMenu();
-
-      // Switching deep inside the archive: bring the start of the new
-      // selection back under the sticky filter bar instead of leaving the
-      // visitor stranded mid-list.
-      const archive = document.getElementById("archiwum");
-      if (archive && !archive.hidden && archive.getBoundingClientRect().top < 0) {
-        archive.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-  });
-
-  document.addEventListener("site:applyfilter", (e) => applyFilter(e.detail.filter));
-
-  updateArtistNav("all", events);
-
-  document.addEventListener("site:langchange", () => {
-    const active = document.querySelector(".filter-btn.active")?.dataset.filter || "all";
-    updateArtistNav(active, events);
-    syncFilterTrigger();
-  });
-
-  function updateArtistNav(filter, allEvents) {
-    const nav = document.getElementById("artistNav");
-    if (!nav) return;
-
-    if (filter === "all") {
-      nav.classList.remove("has-artists");
-      nav.innerHTML = "";
-      return;
-    }
-
-    const visible = allEvents.filter((el) => el.dataset.event === filter);
-
-    const groups = {};
-    visible.forEach((el) => {
-      const ev = el.dataset.event;
-      if (!groups[ev]) groups[ev] = [];
-      groups[ev].push(el);
-    });
-
-    const multi = Object.values(groups).filter((g) => g.length > 1);
-    if (multi.length === 0) {
-      nav.classList.remove("has-artists");
-      nav.innerHTML = "";
-      return;
-    }
-
-    // Same order as the artist groups appear within the event.
-    const links = multi.flatMap((group) =>
-      group.map((el) => {
-        const name = el.querySelector(".works-artist")?.textContent.trim() || el.dataset.artist || "";
-        return `<a href="#" data-target="${name.replace(/\s+/g, "-")}">${name}</a>`;
-      })
-    );
-
-    nav.innerHTML = links.join("");
-    nav.classList.add("has-artists");
-
-    nav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const name = a.textContent;
-        const target = [...allEvents].find(
-          (el) => !el.classList.contains("hidden") &&
-            (el.querySelector(".works-artist")?.textContent.trim() || el.dataset.artist) === name
-        );
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-  }
-})();
-
-/* ─── Archive reveal (homepage) ───────────────────────────── */
-;(function initArchive() {
-  const archive = document.getElementById("archiwum");
-  if (!archive) return;
-
-  const toggleBtns = [...document.querySelectorAll("[data-archive-toggle]")];
-  const openers = [...document.querySelectorAll("[data-archive-open]")];
-
-  function setArchive(open) {
-    archive.hidden = !open;
-
-    toggleBtns.forEach((btn) => {
-      btn.setAttribute("aria-expanded", String(open));
-      const text = getTranslation(open ? "archiveCollapse" : "archiveCta", document.documentElement.lang);
-      if (text) btn.textContent = text;
-    });
-
-    if (typeof rebuildPhotos === "function") rebuildPhotos();
-  }
-
-  function readHash() {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
-    if (raw !== "archiwum" && !raw.startsWith("archiwum/")) return null;
-
-    // A hand-edited or stale link must not empty the archive: an unknown filter
-    // falls back to the full set instead of rendering an event list of nothing.
-    const requested = raw.split("/")[1] || "all";
-    const known = [...document.querySelectorAll(".filter-btn")].some(
-      (btn) => btn.dataset.filter === requested
-    );
-    return { filter: known ? requested : "all" };
-  }
-
-  const initial = readHash();
-  if (initial) {
-    setArchive(true);
-    document.dispatchEvent(new CustomEvent("site:applyfilter", { detail: { filter: initial.filter } }));
-    requestAnimationFrame(() => archive.scrollIntoView({ block: "start" }));
-  }
-
-  window.addEventListener("popstate", () => {
-    const state = readHash();
-    if (!state) return;
-    setArchive(true);
-    document.dispatchEvent(new CustomEvent("site:applyfilter", { detail: { filter: state.filter } }));
-  });
-
-  openers.forEach((link) => {
-    link.addEventListener("click", (event) => {
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (!side.classList.contains("menu-open") || side.contains(event.target)) return;
       event.preventDefault();
-      setArchive(true);
-      // An opener may target a specific slice of the archive (e.g. the latest event).
-      const filter = link.dataset.archiveFilter;
-      if (filter) {
-        document.dispatchEvent(new CustomEvent("site:applyfilter", { detail: { filter } }));
-      }
-      archive.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+      event.stopPropagation();
+      setMenuOpen(false);
+    },
+    true,
+  );
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !side.classList.contains("menu-open")) return;
+    setMenuOpen(false);
+    menuToggle.focus();
   });
+  const handleLayoutChange = () => {
+    if (!mobileLayout.matches) setMenuOpen(false);
+  };
+  if (mobileLayout.addEventListener) mobileLayout.addEventListener("change", handleLayoutChange);
+  else if (mobileLayout.addListener) mobileLayout.addListener(handleLayoutChange);
+  window.addEventListener("resize", handleLayoutChange);
+}
 
-  toggleBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setArchive(archive.hidden));
-  });
-
-  document.addEventListener("site:langchange", () => {
-    if (!archive.hidden) setArchive(true);
-  });
-})();
+// Keep fragment filters and modified clicks native. Only the content fades out.
+let leavingPage;
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+      event.shiftKey || event.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const link = event.target.closest("a[href]");
+  if (!link || link.target || link.hasAttribute("download") ||
+      link.origin !== location.origin || link.protocol !== location.protocol ||
+      link.pathname === location.pathname || !link.pathname.endsWith(".html")) return;
+  const content = document.querySelector(".app > main:not([hidden]), #board:not([hidden])");
+  if (!content?.animate) return;
+  event.preventDefault();
+  leavingPage?.cancel();
+  const destination = link.href;
+  leavingPage = content.animate(
+    [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-10px)" }],
+    { duration: 170, easing: "ease-in", fill: "forwards" },
+  );
+  leavingPage.onfinish = () => location.assign(destination);
+});
+window.addEventListener("pageshow", () => {
+  leavingPage?.cancel();
+  leavingPage = null;
+});
