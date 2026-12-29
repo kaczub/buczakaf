@@ -1,7 +1,7 @@
 const translations = {
-  archive: { metaTitle: { pl: "Archiwum — buczakaf", en: "Archive — buczakaf" } },
+  archive: { metaTitle: { pl: "Archiwum | buczakaf", en: "Archive | buczakaf" } },
   guestbook: {
-    metaTitle: { pl: "Księga gości — buczakaf", en: "Guestbook — buczakaf" },
+    metaTitle: { pl: "Księga gości | buczakaf", en: "Guestbook | buczakaf" },
     signBook: { pl: "zostaw wpis", en: "leave a message" },
     author: { pl: "imię lub pseudonim", en: "name or nickname" },
     message: { pl: "wiadomość", en: "message" },
@@ -22,10 +22,7 @@ const translations = {
     minus: { pl: "Pomniejsz", en: "Zoom out" },
     plus: { pl: "Powiększ", en: "Zoom in" },
     untitled: { pl: "bez tytułu", en: "untitled" },
-    metaTitle: {
-      pl: "buczakaf — Fotograf",
-      en: "buczakaf — Photographer",
-    },
+    metaTitle: { pl: "buczakaf", en: "buczakaf" },
     navAbout: { pl: "O mnie", en: "About" },
     langSwitcherLabel: { pl: "Przełącznik języka", en: "Language switcher" },
     lightboxPrevLabel: { pl: "Poprzednie", en: "Previous" },
@@ -36,23 +33,19 @@ const translations = {
     lightboxLabel: { pl: "Podgląd zdjęcia", en: "Image viewer" },
   },
   home: {
-    metaTitle: {
-      pl: "buczakaf — Fotograf",
-      en: "buczakaf — Photographer",
-    },
     metaDescription: {
-      pl: "Fotografia koncertowa i reportażowa — buczakaf, Jarosław. Koncerty, festiwale i sesje od 2024 roku, zawsze blisko sceny.",
-      en: "Concert and documentary photography — buczakaf, Jarosław. Concerts, festivals and sessions since 2024, always close to the stage.",
+      pl: "Fotograf koncertowy i reportażowy",
+      en: "Concert and Documentary Photographer",
     },
   },
   contact: {
     metaTitle: {
-      pl: "Kontakt — buczakaf",
-      en: "Contact — buczakaf",
+      pl: "Kontakt | buczakaf",
+      en: "Contact | buczakaf",
     },
     metaDescription: {
-      pl: "Kontakt z buczakaf — fotografem koncertowym z Jarosławia. Instagram @buczakaf i email buczakaf@gmail.com.",
-      en: "Contact buczakaf — concert photographer from Jarosław. Instagram @buczakaf and email buczakaf@gmail.com.",
+      pl: "Kontakt z buczakaf, fotografem koncertowym z Jarosławia. Instagram @buczakaf i email buczakaf@gmail.com.",
+      en: "Contact buczakaf, a concert photographer from Jarosław. Instagram @buczakaf and email buczakaf@gmail.com.",
     },
     contactBrief: {
       pl: "Planujesz koncert lub wydarzenie? Napisz, gdzie i kiedy się odbędzie oraz jakie zdjęcia masz na myśli.",
@@ -66,12 +59,12 @@ const translations = {
   },
   about: {
     metaTitle: {
-      pl: "O mnie — buczakaf",
-      en: "About — buczakaf",
+      pl: "O mnie | buczakaf",
+      en: "About | buczakaf",
     },
     metaDescription: {
-      pl: "O mnie — buczakaf. Fotograf koncertowy z Jarosławia: koncerty, festiwale, wydarzenia i sesje od kwietnia 2024 roku.",
-      en: "About — buczakaf. Concert photographer from Jarosław: concerts, festivals, events and sessions since April 2024.",
+      pl: "O mnie. Fotograf koncertowy z Jarosławia: koncerty, festiwale, wydarzenia i sesje od kwietnia 2024 roku.",
+      en: "About me. Concert photographer from Jarosław: concerts, festivals, events and sessions since April 2024.",
     },
     projects: { pl: "Wybrane realizacje i współprace", en: "Selected projects and collaborations" },
     media: { pl: "Służba medialna na", en: "Media service at" },
