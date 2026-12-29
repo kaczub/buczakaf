@@ -21,6 +21,7 @@ const files = new Set(readdirSync(join(root, "images"), { recursive: true })
   .filter(name => name.endsWith(".webp"))
   .map(name => "images/" + name.replaceAll("\\", "/").normalize("NFC")));
 const used = new Set();
+const dimensionsBySrc = new Map();
 
 function checkAsset(url) {
   const path = decodeURIComponent(url).normalize("NFC");
@@ -33,10 +34,20 @@ for (const photo of [...portfolio, ...archive]) {
   assert.equal(photo.thumb, photo.src.replace(/\.webp$/, "-small.webp"));
   checkAsset(photo.src);
   checkAsset(photo.thumb);
+  assert(Number.isInteger(photo.width) && photo.width > 0, "Błędna szerokość — " + photo.src);
+  assert(Number.isInteger(photo.height) && photo.height > 0, "Błędna wysokość — " + photo.src);
+  const dimensions = photo.width + "x" + photo.height;
+  if (dimensionsBySrc.has(photo.src)) {
+    assert.equal(dimensions, dimensionsBySrc.get(photo.src), "Niespójne wymiary — " + photo.src);
+  }
+  dimensionsBySrc.set(photo.src, dimensions);
 }
 
 const categories = ["koncerty", "wydarzenia"];
+const portfolioSources = new Set();
 for (const photo of portfolio) {
+  assert(!portfolioSources.has(photo.src), "Duplikat w portfolio — " + photo.src);
+  portfolioSources.add(photo.src);
   assert(categories.some(key => Object.hasOwn(photo.orders, key)), photo.src);
 }
 for (const key of categories) {

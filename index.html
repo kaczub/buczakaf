@@ -29,14 +29,9 @@
     <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
     <link rel="canonical" href="https://kaczub.github.io/buczakaf/" />
     <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
-    <script>
-      try {
-        if (localStorage.getItem("site-theme") === "dark") document.documentElement.dataset.theme = "dark";
-      } catch {}
-    </script>
+    <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/site.css?v=3" />
-    <link rel="stylesheet" href="css/gallery.css?v=events1" />
-  <link rel="stylesheet" href="css/guestbook.css?v=3" />
+    <link rel="stylesheet" href="css/gallery.css?v=events3" />
   </head>
   <body data-page="home">
     <script src="js/logo.js"></script>
@@ -91,15 +86,9 @@
     <dialog id="viewer" data-i18n-aria-label="lightboxLabel" aria-label="Przeglądanie zdjęć">
       <button id="back" data-i18n="grid">← siatka</button>
       <section class="stage" id="stage">
-        <button
-          class="shot"
-          id="open"
-          type="button"
-          data-i18n-aria-label="photoOpenLabel"
-          aria-label="Powiększ zdjęcie"
-        >
+        <div class="shot">
           <img id="photo" alt="" hidden />
-        </button>
+        </div>
         <div class="cap">
           <span class="title" id="title"></span><span class="count" id="count">00 / 00</span>
         </div>
@@ -124,46 +113,12 @@
       <aside class="rail" id="rail" data-i18n-aria-label="thumbnails" aria-label="Miniatury zdjęć"></aside>
     </dialog>
 
-    <dialog id="box" data-i18n-aria-label="lightboxImageAlt" aria-label="Powiększone zdjęcie">
-      <button
-        class="ctl x"
-        id="close"
-        data-i18n="lightboxCloseLabel"
-        type="button"
-        data-i18n-aria-label="lightboxCloseLabel"
-        aria-label="Zamknij"
-      >
-        zamknij</button
-      ><button
-        class="ctl p"
-        id="bprev"
-        type="button"
-        data-i18n-aria-label="lightboxPrevLabel"
-        aria-label="Poprzednie zdjęcie"
-      >
-        ←
-      </button>
-      <figure class="zoom">
-        <img id="big" alt="" />
-        <figcaption id="bigcap"></figcaption>
-      </figure>
-      <button
-        class="ctl n"
-        id="bnext"
-        type="button"
-        data-i18n-aria-label="lightboxNextLabel"
-        aria-label="Następne zdjęcie"
-      >
-        →
-      </button>
-    </dialog>
-
-    <script src="js/photos.js?v=events1"></script>
+    <script src="js/photos.js?v=events2"></script>
     <script src="js/selection.js"></script>
-    <script src="js/main.js?v=6"></script>
+    <script src="js/main.js?v=8"></script>
     <script src="js/guestbook.js?v=4"></script>
     <script src="js/layout.js"></script>
     <script src="js/board.js"></script>
-    <script src="js/gallery.js?v=events1"></script>
+    <script src="js/gallery.js?v=events3"></script>
   </body>
 </html>

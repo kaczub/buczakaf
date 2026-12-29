@@ -22,21 +22,17 @@ const translations = {
     minus: { pl: "Pomniejsz", en: "Zoom out" },
     plus: { pl: "Powiększ", en: "Zoom in" },
     untitled: { pl: "bez tytułu", en: "untitled" },
-    noPhotos: { pl: "brak zdjęć", en: "no photos" },
     metaTitle: {
       pl: "buczakaf — Fotograf",
       en: "buczakaf — Photographer",
     },
     navAbout: { pl: "O mnie", en: "About" },
     langSwitcherLabel: { pl: "Przełącznik języka", en: "Language switcher" },
-    lightboxImageAlt: { pl: "Powiększone zdjęcie", en: "Enlarged image" },
-    lightboxCloseLabel: { pl: "Zamknij", en: "Close" },
     lightboxPrevLabel: { pl: "Poprzednie", en: "Previous" },
     lightboxNextLabel: { pl: "Następne", en: "Next" },
     navContact: { pl: "Kontakt", en: "Contact" },
     skipToContent: { pl: "Przejdź do treści", en: "Skip to content" },
     artistNavLabel: { pl: "Artyści", en: "Artists" },
-    photoOpenLabel: { pl: "Powiększ zdjęcie", en: "Enlarge photo" },
     lightboxLabel: { pl: "Podgląd zdjęcia", en: "Image viewer" },
   },
   home: {
@@ -192,9 +188,15 @@ function syncTheme() {
   themeButton.setAttribute("aria-label", en ? "Dark mode" : "Tryb ciemny");
   document.querySelector('meta[name="theme-color"]').content = dark ? "#000000" : "#ffffff";
 }
+systemLight?.addEventListener?.("change", () => {
+  if (manualTheme) return;
+  applyTheme();
+  syncTheme();
+});
 themeButton.onclick = () => {
   const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  manualTheme = root.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme();
   try {
     localStorage.setItem("site-theme", root.dataset.theme);
   } catch {}

@@ -18,17 +18,6 @@
   justify-content: center;
   min-height: 0;
   width: 100%;
-  cursor: zoom-in;
-}
-.shot:disabled {
-  cursor: default;
-}
-.shot:focus-visible {
-  outline: none;
-}
-.shot:focus-visible img {
-  outline: 1px solid currentColor;
-  outline-offset: 3px;
 }
 .shot img {
   display: block;
@@ -164,9 +153,6 @@ body.ready .rail {
   object-fit: cover;
   pointer-events: none;
 }
-dialog[open] .zoom {
-  animation: picin 0.24s ease;
-}
 dialog {
   position: fixed;
   inset: 0;
@@ -182,61 +168,6 @@ dialog {
 }
 dialog::backdrop {
   background: var(--bg);
-}
-.zoom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 20px 48px;
-}
-.zoom img {
-  display: block;
-  width: 100%;
-  height: calc(100dvh - 72px);
-  object-fit: contain;
-}
-.zoom figcaption {
-  color: var(--muted);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  text-transform: lowercase;
-}
-.ctl {
-  position: absolute;
-  z-index: 2;
-  font-size: 18px;
-  line-height: 1;
-  opacity: 0.55;
-  transition: opacity 0.2s;
-}
-.ctl:hover {
-  opacity: 1;
-}
-.ctl.x {
-  top: 16px;
-  right: 20px;
-  padding: 12px;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  text-transform: lowercase;
-}
-.ctl.p,
-.ctl.n {
-  top: 50%;
-  padding: 14px 12px;
-  transform: translateY(-50%);
-}
-.ctl.p {
-  left: 6px;
-}
-.ctl.n {
-  right: 6px;
 }
 @media (max-width: 720px) {
   :root {
@@ -271,23 +202,6 @@ dialog::backdrop {
     width: 58px;
     height: 38px;
     aspect-ratio: auto;
-  }
-  .zoom {
-    padding: 50px 0;
-  }
-  .ctl.p,
-  .ctl.n {
-    top: auto;
-    bottom: 0;
-  }
-  .zoom img {
-    max-height: calc(100dvh - 116px);
-  }
-  .ctl.p {
-    left: 0;
-  }
-  .ctl.n {
-    right: 0;
   }
 }
 .sheet {

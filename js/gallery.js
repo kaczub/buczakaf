@@ -2,14 +2,10 @@ const $ = (id) => document.getElementById(id);
 const tr = (key, fallback) => getTranslation(key, document.documentElement.lang) || fallback;
 const photoLabel = (n) => (document.documentElement.lang === "en" ? "Photo " : "Zdjęcie ") + n;
 const mainImg = $("photo"),
-  shot = $("open"),
   stage = $("stage"),
   rail = $("rail"),
   titleEl = $("title"),
-  countEl = $("count"),
-  box = $("box"),
-  big = $("big"),
-  bigcap = $("bigcap");
+  countEl = $("count");
 
 const albumIndex = $("albums"),
   artistFilter = $("artist");
@@ -55,7 +51,7 @@ if (mode) {
 }
 
 function selectArchive(items) {
-  const [, id, artist] = location.hash.split("/");
+  const [, id, artist] = location.hash.startsWith("#archiwum/") ? location.hash.split("/") : [];
   const album = archiveAlbums.find(a => a.id === id);
   albumIndex.hidden = Boolean(album);
   filters.hidden = !album;
@@ -93,7 +89,6 @@ let resizing = false,
   scrollLock = false,
   lockTimer = 0,
   scrollRaf = 0,
-  noClick = 0,
   wheelTimer = 0,
   wheelLock = false,
   wheelSum = 0;
@@ -105,12 +100,7 @@ function buildStrip(items) {
     b.type = "button";
     b.className = "thumb";
     b.dataset.i = i;
-    b.setAttribute(
-      "aria-label",
-      (document.documentElement.lang === "en" ? "Photo " : "Zdjęcie ") +
-        (i + 1) +
-        (p.title ? ": " + p.title : ""),
-    );
+    b.setAttribute("aria-label", photoLabel(i + 1) + (p.title ? ": " + p.title : ""));
     im.src = p.thumb || p.src;
     im.alt = "";
     im.loading = "lazy";
@@ -173,13 +163,6 @@ function syncFromStrip() {
   });
   if (best !== idx) setIndex(best);
 }
-function updateBox() {
-  if (!list.length) return;
-  const p = list[idx];
-  big.src = p.src;
-  big.alt = p.title || photoLabel(idx + 1);
-  bigcap.textContent = (p.title || tr("untitled", "bez tytułu")) + " — " + pad(idx + 1) + " / " + pad(list.length);
-}
 function setIndex(i, opt = {}) {
   if (!list.length) return;
   const next = ((i % list.length) + list.length) % list.length,
@@ -202,14 +185,9 @@ function setIndex(i, opt = {}) {
     mainImg.classList.add("pic");
   }
   if (opt.center) centerStrip(opt.center === "smooth");
-  if (box.open) updateBox();
 }
 const step = (d) => {
   if (list.length) setIndex(idx + d, { center: "smooth" });
-};
-const closeBox = () => {
-  if (typeof box.close === "function") box.close();
-  else box.removeAttribute("open");
 };
 const rows = $("rows"),
   viewer = $("viewer");
@@ -226,7 +204,6 @@ for (const p of pictures) {
     image = new Image();
   image.loading = rows.childElementCount < 6 ? "eager" : "lazy";
   image.alt = p.title + " · " + (rows.childElementCount + 1);
-  if (!albumIndex) image.src = p.thumb;
   tile.append(image);
   tile.onclick = () => showPhoto(list.indexOf(p));
   photoTiles.set(p, tile);
@@ -246,7 +223,6 @@ function render(animate) {
   if (animate && cat === activeCat) return;
   activeCat = cat;
   list = (Array.isArray(out.photos) ? out.photos : []).filter(Boolean);
-  if (box.open) box.close();
   if (viewer.open) viewer.close();
   rows.parentElement.scrollTop = 0;
   if (!albumIndex) {
@@ -275,18 +251,13 @@ function render(animate) {
     lastScroll = 0;
     refreshBoard();
   }
-  document.querySelectorAll('.nav a[href^="#"]').forEach((a) => {
+  if (!albumIndex) document.querySelectorAll('.nav a[href^="#"]').forEach((a) => {
     const on = decodeFragment(a.hash) === cat;
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   scrollLock = false;
   clearTimeout(lockTimer);
-  shot.disabled = !list.length;
   if (!list.length) {
-    mainImg.hidden = true;
-    mainImg.removeAttribute("src");
-    titleEl.textContent = tr("noPhotos", "brak zdjęć");
-    countEl.textContent = "00 / 00";
     idx = 0;
     return;
   }
@@ -319,7 +290,7 @@ rail.addEventListener("click", (e) => {
 stage.addEventListener(
   "wheel",
   (e) => {
-    if (e.ctrlKey || box.open || !list.length) return;
+    if (e.ctrlKey || !list.length) return;
     e.preventDefault();
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(() => {
@@ -355,23 +326,12 @@ function addSwipe(el) {
         dx = t.clientX - x,
         dy = t.clientY - y;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < 45) return;
-      noClick = performance.now() + 350;
       step(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : -1) : dy < 0 ? 1 : -1);
     },
     { passive: true },
   );
 }
 addSwipe(stage);
-addSwipe(box);
-shot.addEventListener("click", () => {
-  if (!list.length || performance.now() < noClick) return;
-  updateBox();
-  if (typeof box.showModal === "function") box.showModal();
-  else box.setAttribute("open", "");
-});
-$("close").addEventListener("click", closeBox);
-$("bprev").addEventListener("click", () => step(-1));
-$("bnext").addEventListener("click", () => step(1));
 $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
 addEventListener("keydown", (e) => {
@@ -379,11 +339,6 @@ addEventListener("keydown", (e) => {
   const k = e.key,
     back = k === "ArrowLeft" || k === "ArrowUp",
     fwd = k === "ArrowRight" || k === "ArrowDown";
-  if (box.open && k === "Escape") {
-    e.preventDefault();
-    closeBox();
-    return;
-  }
   if (back) {
     e.preventDefault();
     step(-1);

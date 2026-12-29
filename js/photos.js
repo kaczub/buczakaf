@@ -5,7 +5,7 @@ const portfolioEntries = [
     "width": 2000,
     "height": 1334,
     "title": "Siles",
-    "key": "9n:Siles-strona-16.webp",
+    "key": "juwenalia-jaroslaw-2026/siles/015.webp",
     "orders": {
       "koncerty": 0
     }
@@ -16,7 +16,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
-    "key": "nowe:0237",
+    "key": "metalheads-for-animals-iii-2026/resmortis/001.webp",
     "orders": {
       "koncerty": 1
     }
@@ -27,7 +27,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
-    "key": "nowe:0250",
+    "key": "metalheads-for-animals-iii-2026/resmortis/002.webp",
     "orders": {
       "koncerty": 2
     }
@@ -38,7 +38,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Medeis",
-    "key": "nowe:0169",
+    "key": "metalheads-for-animals-iii-2026/medeis/001.webp",
     "orders": {
       "koncerty": 3
     }
@@ -49,7 +49,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Medeis",
-    "key": "nowe:0214",
+    "key": "metalheads-for-animals-iii-2026/medeis/002.webp",
     "orders": {
       "koncerty": 4
     }
@@ -60,7 +60,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
-    "key": "nowe:0238",
+    "key": "metalheads-for-animals-iii-2026/resmortis/003.webp",
     "orders": {
       "koncerty": 5
     }
@@ -71,7 +71,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
-    "key": "nowe:0229",
+    "key": "metalheads-for-animals-iii-2026/resmortis/004.webp",
     "orders": {
       "koncerty": 6
     }
@@ -82,7 +82,7 @@ const portfolioEntries = [
     "width": 2000,
     "height": 3000,
     "title": "Farben Lehre",
-    "key": "9n:FarbenLehre-10.webp",
+    "key": "rock-n-ryk-2026/farben-lehre/001.webp",
     "orders": {
       "koncerty": 7
     }
@@ -93,7 +93,7 @@ const portfolioEntries = [
     "width": 1067,
     "height": 1600,
     "title": "ResMortis",
-    "key": "nowe:0233",
+    "key": "metalheads-for-animals-iii-2026/resmortis/005.webp",
     "orders": {
       "koncerty": 8
     }
@@ -104,7 +104,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Larum",
-    "key": "nowe:0541",
+    "key": "larum/001.webp",
     "orders": {
       "koncerty": 9
     }
@@ -115,64 +115,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Larum",
-    "key": "nowe:0531",
+    "key": "larum/002.webp",
     "orders": {
       "koncerty": 10
-    }
-  },
-  {
-    "src": "images/wydarzenia/larum/003.webp",
-    "thumb": "images/wydarzenia/larum/003-small.webp",
-    "width": 1600,
-    "height": 1067,
-    "title": "Larum",
-    "key": "nowe:0559",
-    "orders": {
-      "koncerty": 11
-    }
-  },
-  {
-    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005.webp",
-    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005-small.webp",
-    "width": 2000,
-    "height": 1334,
-    "title": "Juwenalia Jarosław 2026",
-    "key": "9n:Img-16.webp",
-    "orders": {
-      "koncerty": 12
-    }
-  },
-  {
-    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012.webp",
-    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012-small.webp",
-    "width": 1200,
-    "height": 800,
-    "title": "Siles",
-    "key": "9n:Siles-strona-17.webp",
-    "orders": {
-      "koncerty": 13
-    }
-  },
-  {
-    "src": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006.webp",
-    "thumb": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006-small.webp",
-    "width": 2000,
-    "height": 1334,
-    "title": "Farben Lehre",
-    "key": "9n:FarbenLehre-25.webp",
-    "orders": {
-      "koncerty": 14
-    }
-  },
-  {
-    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006.webp",
-    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006-small.webp",
-    "width": 1600,
-    "height": 1067,
-    "title": "ResMortis",
-    "key": "nowe:0236",
-    "orders": {
-      "koncerty": 15
     }
   },
   {
@@ -181,9 +126,20 @@ const portfolioEntries = [
     "width": 2000,
     "height": 1334,
     "title": "Medeis",
-    "key": "9n:Medeis-43.webp",
+    "key": "rock-n-ryk-2026/medeis/002.webp",
     "orders": {
-      "koncerty": 16
+      "koncerty": 11
+    }
+  },
+  {
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006-small.webp",
+    "width": 1600,
+    "height": 1067,
+    "title": "ResMortis",
+    "key": "metalheads-for-animals-iii-2026/resmortis/006.webp",
+    "orders": {
+      "koncerty": 12
     }
   },
   {
@@ -192,9 +148,9 @@ const portfolioEntries = [
     "width": 2000,
     "height": 2500,
     "title": "Medeis",
-    "key": "9n:RnR-Medeis-20.webp",
+    "key": "rock-n-ryk-2026/medeis/004.webp",
     "orders": {
-      "koncerty": 17
+      "koncerty": 13
     }
   },
   {
@@ -203,42 +159,64 @@ const portfolioEntries = [
     "width": 1067,
     "height": 1600,
     "title": "Medeis",
-    "key": "nowe:0194",
+    "key": "metalheads-for-animals-iii-2026/medeis/003.webp",
     "orders": {
-      "koncerty": 18
+      "koncerty": 14
     }
   },
   {
     "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/014.webp",
     "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/014-small.webp",
-    "width": 1200,
-    "height": 800,
+    "width": 2000,
+    "height": 1334,
     "title": "Siles",
-    "key": "9n:Siles-strona-6.webp",
+    "key": "juwenalia-jaroslaw-2026/siles/014.webp",
+    "orders": {
+      "koncerty": 15
+    }
+  },
+  {
+    "src": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006-small.webp",
+    "width": 2000,
+    "height": 1334,
+    "title": "Farben Lehre",
+    "key": "rock-n-ryk-2026/farben-lehre/006.webp",
+    "orders": {
+      "koncerty": 16
+    }
+  },
+  {
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012-small.webp",
+    "width": 2000,
+    "height": 1334,
+    "title": "Siles",
+    "key": "juwenalia-jaroslaw-2026/siles/012.webp",
+    "orders": {
+      "koncerty": 17
+    }
+  },
+  {
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005-small.webp",
+    "width": 2000,
+    "height": 1334,
+    "title": "Juwenalia Jarosław 2026",
+    "key": "juwenalia-jaroslaw-2026/video/005.webp",
+    "orders": {
+      "koncerty": 18
+    }
+  },
+  {
+    "src": "images/wydarzenia/larum/003.webp",
+    "thumb": "images/wydarzenia/larum/003-small.webp",
+    "width": 1600,
+    "height": 1067,
+    "title": "Larum",
+    "key": "larum/003.webp",
     "orders": {
       "koncerty": 19
-    }
-  },
-  {
-    "src": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003.webp",
-    "thumb": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003-small.webp",
-    "width": 1200,
-    "height": 800,
-    "title": "Czarny Bez",
-    "key": "9n:CzarnyBez-21.webp",
-    "orders": {
-      "koncerty": 20
-    }
-  },
-  {
-    "src": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006.webp",
-    "thumb": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006-small.webp",
-    "width": 1200,
-    "height": 800,
-    "title": "Stacja B",
-    "key": "9n:StacjaB-25.webp",
-    "orders": {
-      "koncerty": 21
     }
   },
   {
@@ -247,20 +225,20 @@ const portfolioEntries = [
     "width": 2000,
     "height": 1335,
     "title": "Tribbs",
-    "key": "9n:Tribbs-4.webp",
+    "key": "dni-jaroslawia-2026/tribbs/003.webp",
     "orders": {
-      "koncerty": 22
+      "koncerty": 20
     }
   },
   {
     "src": "images/wydarzenia/rock-n-ryk-2026/rapidfire/003.webp",
     "thumb": "images/wydarzenia/rock-n-ryk-2026/rapidfire/003-small.webp",
-    "width": 1200,
-    "height": 1500,
+    "width": 2000,
+    "height": 2500,
     "title": "Rapidfire",
-    "key": "9n:Rapidfire-4.webp",
+    "key": "rock-n-ryk-2026/rapidfire/003.webp",
     "orders": {
-      "koncerty": 23
+      "koncerty": 21
     }
   },
   {
@@ -269,18 +247,40 @@ const portfolioEntries = [
     "width": 1067,
     "height": 1600,
     "title": "Medeis",
-    "key": "nowe:0186",
+    "key": "metalheads-for-animals-iii-2026/medeis/004.webp",
     "orders": {
-      "koncerty": 24
+      "koncerty": 22
     }
   },
   {
     "src": "images/wydarzenia/rock-n-ryk-2026/medeis/003.webp",
     "thumb": "images/wydarzenia/rock-n-ryk-2026/medeis/003-small.webp",
-    "width": 1200,
-    "height": 800,
+    "width": 2000,
+    "height": 1334,
     "title": "Medeis",
-    "key": "9n:Medeis-50.webp",
+    "key": "rock-n-ryk-2026/medeis/003.webp",
+    "orders": {
+      "koncerty": 23
+    }
+  },
+  {
+    "src": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003-small.webp",
+    "width": 2000,
+    "height": 1334,
+    "title": "Czarny Bez",
+    "key": "rock-n-ryk-2026/czarny-bez/003.webp",
+    "orders": {
+      "koncerty": 24
+    }
+  },
+  {
+    "src": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006-small.webp",
+    "width": 2000,
+    "height": 1334,
+    "title": "Stacja B",
+    "key": "rock-n-ryk-2026/stacja-b/006.webp",
     "orders": {
       "koncerty": 25
     }
@@ -291,7 +291,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0317",
+    "key": "lednica-2026/001.webp",
     "orders": {
       "wydarzenia": 0
     }
@@ -302,7 +302,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0038",
+    "key": "sejmik-2026/001.webp",
     "orders": {
       "wydarzenia": 1
     }
@@ -313,7 +313,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0062",
+    "key": "sejmik-2026/015.webp",
     "orders": {
       "wydarzenia": 2
     }
@@ -324,7 +324,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0485",
+    "key": "lednica-2026/010.webp",
     "orders": {
       "wydarzenia": 3
     }
@@ -335,7 +335,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0108",
+    "key": "sejmik-2026/002.webp",
     "orders": {
       "wydarzenia": 4
     }
@@ -346,7 +346,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0050",
+    "key": "sejmik-2026/003.webp",
     "orders": {
       "wydarzenia": 5
     }
@@ -357,7 +357,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0027",
+    "key": "sejmik-2026/004.webp",
     "orders": {
       "wydarzenia": 6
     }
@@ -368,7 +368,7 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0000",
+    "key": "sejmik-2026/005.webp",
     "orders": {
       "wydarzenia": 7
     }
@@ -379,20 +379,9 @@ const portfolioEntries = [
     "width": 1067,
     "height": 1600,
     "title": "Lednica",
-    "key": "nowe:0489",
+    "key": "lednica-2026/003.webp",
     "orders": {
       "wydarzenia": 8
-    }
-  },
-  {
-    "src": "images/wydarzenia/lednica-2026/004.webp",
-    "thumb": "images/wydarzenia/lednica-2026/004-small.webp",
-    "width": 1600,
-    "height": 1067,
-    "title": "Lednica",
-    "key": "nowe:0455",
-    "orders": {
-      "wydarzenia": 9
     }
   },
   {
@@ -401,9 +390,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0089",
+    "key": "sejmik-2026/006.webp",
     "orders": {
-      "wydarzenia": 10
+      "wydarzenia": 9
     }
   },
   {
@@ -412,9 +401,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0482",
+    "key": "lednica-2026/011.webp",
     "orders": {
-      "wydarzenia": 11
+      "wydarzenia": 10
     }
   },
   {
@@ -423,9 +412,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0490",
+    "key": "lednica-2026/013.webp",
     "orders": {
-      "wydarzenia": 12
+      "wydarzenia": 11
     }
   },
   {
@@ -434,9 +423,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
-    "key": "nowe:0015",
+    "key": "sejmik-2026/007.webp",
     "orders": {
-      "wydarzenia": 13
+      "wydarzenia": 12
     }
   },
   {
@@ -445,29 +434,40 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0301",
+    "key": "lednica-2026/014.webp",
+    "orders": {
+      "wydarzenia": 13
+    }
+  },
+  {
+    "src": "images/wydarzenia/lednica-2026/004.webp",
+    "thumb": "images/wydarzenia/lednica-2026/004-small.webp",
+    "width": 1600,
+    "height": 1067,
+    "title": "Lednica",
+    "key": "lednica-2026/004.webp",
     "orders": {
       "wydarzenia": 14
     }
   },
   {
-    "src": "images/wydarzenia/sejmik-2026/008.webp",
-    "thumb": "images/wydarzenia/sejmik-2026/008-small.webp",
+    "src": "images/wydarzenia/lednica-2026/006.webp",
+    "thumb": "images/wydarzenia/lednica-2026/006-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Sejmik",
-    "key": "nowe:0061",
+    "title": "Lednica",
+    "key": "lednica-2026/006.webp",
     "orders": {
       "wydarzenia": 15
     }
   },
   {
-    "src": "images/wydarzenia/lednica-2026/008.webp",
-    "thumb": "images/wydarzenia/lednica-2026/008-small.webp",
+    "src": "images/wydarzenia/lednica-2026/018.webp",
+    "thumb": "images/wydarzenia/lednica-2026/018-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0468",
+    "key": "lednica-2026/018.webp",
     "orders": {
       "wydarzenia": 16
     }
@@ -478,42 +478,31 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0276",
+    "key": "lednica-2026/017.webp",
     "orders": {
       "wydarzenia": 17
     }
   },
   {
-    "src": "images/wydarzenia/lednica-2026/018.webp",
-    "thumb": "images/wydarzenia/lednica-2026/018-small.webp",
+    "src": "images/wydarzenia/lednica-2026/008.webp",
+    "thumb": "images/wydarzenia/lednica-2026/008-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0416",
+    "key": "lednica-2026/008.webp",
     "orders": {
       "wydarzenia": 18
     }
   },
   {
-    "src": "images/wydarzenia/lednica-2026/006.webp",
-    "thumb": "images/wydarzenia/lednica-2026/006-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/008.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/008-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Lednica",
-    "key": "nowe:0486",
+    "title": "Sejmik",
+    "key": "sejmik-2026/008.webp",
     "orders": {
       "wydarzenia": 19
-    }
-  },
-  {
-    "src": "images/wydarzenia/lednica-2026/015.webp",
-    "thumb": "images/wydarzenia/lednica-2026/015-small.webp",
-    "width": 1600,
-    "height": 1067,
-    "title": "Lednica",
-    "key": "nowe:0476",
-    "orders": {
-      "wydarzenia": 20
     }
   },
   {
@@ -522,9 +511,9 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0423",
+    "key": "lednica-2026/009.webp",
     "orders": {
-      "wydarzenia": 21
+      "wydarzenia": 20
     }
   },
   {
@@ -533,7 +522,18 @@ const portfolioEntries = [
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
-    "key": "nowe:0480",
+    "key": "lednica-2026/016.webp",
+    "orders": {
+      "wydarzenia": 21
+    }
+  },
+  {
+    "src": "images/wydarzenia/lednica-2026/015.webp",
+    "thumb": "images/wydarzenia/lednica-2026/015-small.webp",
+    "width": 1600,
+    "height": 1067,
+    "title": "Lednica",
+    "key": "lednica-2026/015.webp",
     "orders": {
       "wydarzenia": 22
     }
