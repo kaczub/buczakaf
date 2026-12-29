@@ -219,8 +219,8 @@ dialog::backdrop {
   opacity: 1;
 }
 .ctl.x {
-  top: 10px;
-  right: 12px;
+  top: 16px;
+  right: 20px;
   padding: 12px;
   font-size: 11px;
   letter-spacing: 0.02em;

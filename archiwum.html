@@ -17,26 +17,30 @@
       property="og:description"
       content="Fotografia koncertowa i reportażowa z Jarosławia. Koncerty, festiwale i sesje od 2024 roku."
     />
-    <meta property="og:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg" />
+    <meta property="og:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
     <meta property="og:url" content="https://kaczub.github.io/buczakaf/archiwum.html" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Archiwum — buczakaf" />
     <meta name="twitter:description" content="Fotografia koncertowa i reportażowa z Jarosławia." />
-    <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
+    <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
     <link rel="canonical" href="https://kaczub.github.io/buczakaf/archiwum.html" />
-    <link rel="icon" type="image/png" href="images/favicon.png" />
+    <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
     <script>
       try {
         if (localStorage.getItem("site-theme") === "dark") document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
-    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
     <link rel="stylesheet" href="css/gallery.css" />
-    <link rel="stylesheet" href="css/archive-accent.css" />
+  <link rel="stylesheet" href="css/guestbook.css?v=3" />
   </head>
   <body data-page="archive">
     <script src="js/logo.js"></script>
-    <script src="js/intro.js"></script>
+    <script src="js/intro.js?v=2"></script>
     <a class="skip" href="#main" data-i18n="skipToContent">Przejdź do treści</a>
     <div class="app">
       <header class="side">
@@ -59,6 +63,7 @@
           <div class="meta">
             <a href="o-mnie.html" data-i18n="navAbout">o mnie</a>
             <a href="kontakt.html" data-i18n="navContact">kontakt</a>
+            <a href="ksiega.html" data-i18n="guestBook">księga gości</a>
             <div class="controls">
               <button id="mode">plansza</button>
               <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
@@ -69,14 +74,6 @@
       </header>
       <main class="sheet" id="main" aria-label="Portfolio" tabindex="-1">
         <div id="albums"></div>
-        <div class="archive-accent" aria-hidden="true">
-          <img
-            src="https://i.pinimg.com/originals/b4/32/48/b4324850a88409aaf33ac2528ec7d55b.gif"
-            alt=""
-            loading="lazy"
-            referrerpolicy="no-referrer"
-          />
-        </div>
         <div class="filters" hidden>
           <a href="#archiwum" data-i18n="backAlbums">← albumy</a>
           <strong id="albumName"></strong>
@@ -166,7 +163,8 @@
     </dialog>
 
     <script src="js/selection.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=5"></script>
+    <script src="js/guestbook.js?v=4"></script>
     <script src="js/archive.js"></script>
     <script src="js/albums.js"></script>
     <script src="js/layout.js"></script>

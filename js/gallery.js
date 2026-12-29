@@ -1,4 +1,6 @@
 const $ = (id) => document.getElementById(id);
+const tr = (key, fallback) => getTranslation(key, document.documentElement.lang) || fallback;
+const photoLabel = (n) => (document.documentElement.lang === "en" ? "Photo " : "Zdjęcie ") + n;
 const mainImg = $("photo"),
   shot = $("open"),
   stage = $("stage"),
@@ -180,8 +182,8 @@ function updateBox() {
   if (!list.length) return;
   const p = list[idx];
   big.src = p.src;
-  big.alt = p.title || "Zdjęcie " + (idx + 1);
-  bigcap.textContent = (p.title || "bez tytułu") + " — " + pad(idx + 1) + " / " + pad(list.length);
+  big.alt = p.title || photoLabel(idx + 1);
+  bigcap.textContent = (p.title || tr("untitled", "bez tytułu")) + " — " + pad(idx + 1) + " / " + pad(list.length);
 }
 function setIndex(i, opt = {}) {
   if (!list.length) return;
@@ -191,8 +193,8 @@ function setIndex(i, opt = {}) {
   idx = next;
   mainImg.hidden = false;
   if (mainImg.getAttribute("src") !== p.src) mainImg.src = p.src;
-  mainImg.alt = p.title || "Zdjęcie " + (idx + 1);
-  titleEl.textContent = p.title || "bez tytułu";
+  mainImg.alt = p.title || photoLabel(idx + 1);
+  titleEl.textContent = p.title || tr("untitled", "bez tytułu");
   countEl.textContent = pad(idx + 1) + " / " + pad(list.length);
   rail.querySelectorAll(".thumb").forEach((b, n) => {
     const on = n === idx;
@@ -288,7 +290,7 @@ function render(animate) {
   if (!list.length) {
     mainImg.hidden = true;
     mainImg.removeAttribute("src");
-    titleEl.textContent = "brak zdjęć";
+    titleEl.textContent = tr("noPhotos", "brak zdjęć");
     countEl.textContent = "00 / 00";
     idx = 0;
     return;

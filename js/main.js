@@ -1,6 +1,16 @@
 const translations = {
   archive: { metaTitle: { pl: "Archiwum — buczakaf", en: "Archive — buczakaf" } },
+  guestbook: {
+    metaTitle: { pl: "Księga gości — buczakaf", en: "Guestbook — buczakaf" },
+    signBook: { pl: "zostaw wpis", en: "leave a message" },
+    author: { pl: "imię lub pseudonim", en: "name or nickname" },
+    message: { pl: "wiadomość", en: "message" },
+    submitEntry: { pl: "wyślij", en: "send" },
+    moderation: { pl: "Wpis pojawi się po zatwierdzeniu.", en: "Your entry will appear after approval." },
+    moreEntries: { pl: "starsze wpisy", en: "older entries" },
+  },
   common: {
+    guestBook: { pl: "księga gości", en: "guestbook" },
     concerts: { pl: "koncerty", en: "concerts" },
     events: { pl: "wydarzenia", en: "events" },
     archive: { pl: "archiwum", en: "archive" },
@@ -11,6 +21,8 @@ const translations = {
     drag: { pl: "przeciągnij", en: "drag to explore" },
     minus: { pl: "Pomniejsz", en: "Zoom out" },
     plus: { pl: "Powiększ", en: "Zoom in" },
+    untitled: { pl: "bez tytułu", en: "untitled" },
+    noPhotos: { pl: "brak zdjęć", en: "no photos" },
     metaTitle: {
       pl: "buczakaf — Fotograf",
       en: "buczakaf — Photographer",
@@ -76,7 +88,7 @@ const translations = {
     aboutHeader: { pl: "O mnie", en: "About" },
     aboutP1: {
       pl: "Mam na imię Kamil. Lubię chodzić na koncerty, a jeszcze bardziej lubię wracać z nich ze zdjęciami.",
-      en: "I'm Kamil. I love going to gigs, and I love coming home with photos even more.",
+      en: "I'm Kamil. I love going to concerts, and I love coming home with photos even more.",
     },
     aboutP2: {
       pl: "Zaczęło się na jednym z wyjazdów harcerskich, kiedy kolega pożyczył mi na chwilę aparat. Kilka miesięcy i sporo godzin na OLX później miałem już własny i zostałem fotografem drużyny.",
@@ -84,7 +96,7 @@ const translations = {
     },
     aboutP3: {
       pl: "Na pierwszy koncert z aparatem trafiłem dzięki znajomemu i jego zespołowi. Dziś fotografuję koncerty i inne wydarzenia, czyli wszędzie tam, gdzie ludzie mają coś ciekawszego do roboty niż pozowanie do zdjęć.",
-      en: "A friend and his band got me into shooting my first gig. These days I photograph concerts and other events, anywhere people have something more interesting to do than pose for photos.",
+      en: "A friend and his band got me into shooting my first concert. These days I photograph concerts and other events, anywhere people have something more interesting to do than pose for photos.",
     },
     gearHeader: { pl: "Mój sprzęt", en: "My gear" },
     gearCamera: {
@@ -103,6 +115,7 @@ const translations = {
     },
     workflowHeader: { pl: "Praca i edycja", en: "Work and editing" },
     workflowLightroom: { pl: "Lightroom Classic", en: "Lightroom Classic" },
+    workflowPhotoshop: { pl: "Photoshop", en: "Photoshop" },
   },
 };
 
@@ -200,6 +213,50 @@ const side = document.querySelector(".side");
 const menuToggle = document.querySelector(".menu-toggle");
 const siteMenu = document.getElementById("site-menu");
 const mobileLayout = window.matchMedia("(max-width: 720px)");
+
+// Carry the space occupied by the canvas button across page and album changes.
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("mode");
+  const controls = languageButton.parentElement;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const key = "site-mode-space";
+  const space = () => button && !button.hidden
+    ? button.offsetWidth + parseFloat(getComputedStyle(controls).columnGap)
+    : 0;
+  let previous = space();
+
+  function slide(from) {
+    previous = space();
+    const delta = from - previous;
+    if (!delta || mobileLayout.matches || !motion.matches) return;
+    for (const control of [languageButton, themeButton]) {
+      control.animate?.({ translate: [delta + "px", "0px"] }, { duration: 210, easing: "ease-out" });
+    }
+  }
+
+  if (button) {
+    new MutationObserver(() => slide(previous)).observe(button, {
+      attributes: true, attributeFilter: ["hidden"], childList: true,
+    });
+  }
+  window.addEventListener("pagehide", () => {
+    try {
+      if (mobileLayout.matches) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, String(space()));
+    } catch {}
+  });
+  function restoreControls() {
+    try {
+      const saved = sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      if (saved !== null) slide(Number(saved));
+    } catch {}
+  }
+  restoreControls();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreControls();
+  });
+});
 
 const sideToggle = document.createElement("button");
 side.id = "sidebar";

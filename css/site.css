@@ -412,73 +412,35 @@ a.brand svg {
     width: 76px;
   }
 }
-@keyframes intro-slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
 .intro {
-  --mark-w: max(138px, 17vw);
   position: fixed;
   inset: 0;
   z-index: 130;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(8px, 2.1vh, 26px);
-  overflow: hidden;
+  display: grid;
+  place-items: center;
   background: var(--bg);
   color: var(--fg);
-  opacity: 1;
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s;
-}
-.intro.intro-done {
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
+  transition: opacity 220ms ease-out;
 }
-.intro-rows {
-  display: flex;
-  flex-direction: column;
-  gap: inherit;
+.intro-done { opacity: 0; }
+.intro-name {
+  font: 700 clamp(46px, 8vw, 106px)/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.065em;
 }
-.intro-row {
-  display: flex;
-  width: max-content;
-  animation: intro-slide var(--dur, 36s) linear infinite;
-  will-change: transform;
-}
-.intro-row[data-dir="reverse"] {
-  animation-direction: reverse;
-}
-.intro-row.invert {
-  background: var(--fg);
-  color: var(--bg);
-  padding-block: clamp(3px, 0.8vh, 9px);
-}
-.intro-track {
-  display: flex;
-  align-items: center;
-  flex: none;
-  gap: clamp(24px, 4.5vw, 72px);
-  padding-right: clamp(24px, 4.5vw, 72px);
-}
-.intro-mark {
-  width: var(--mark-w);
+.intro-line {
   display: block;
-  flex: none;
-  height: auto;
-  fill: currentColor;
+  height: 2px;
+  margin: 0.13em 0 0 0.055em;
+  background: currentColor;
+  transform-origin: left;
+  animation: expose 1.15s ease-in-out infinite alternate;
+}
+@keyframes expose {
+  from { transform: scaleX(.08); }
+  to { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-row {
-    animation: none;
-  }
   *,
   *::before,
   *::after {

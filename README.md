@@ -38,7 +38,7 @@ Stos systemowy to `"Helvetica Neue", Helvetica, Arial, sans-serif`. Wygląd lite
 
 **Podpis** ma osiem wersji wektorowych z kartki w [js/logo.js](js/logo.js). Nagłówek przełącza trzy odręczne podpisy co 220 ms. [buczakaf.svg](buczakaf.svg) to pierwszy wariant do użytku poza stroną.
 
-**Ekran ładowania** pojawia się po 180 ms oczekiwania na wczytanie strony i znika po zdarzeniu `load` lub po 4 s. Sześć rzędów przesuwa się w przeciwnych kierunkach. Parametr `?intro=1` wymusza podgląd, a `?intro=0` pomija ekran. Przy ograniczeniu ruchu podpisy pozostają nieruchome.
+**Ekran ładowania** pokazuje napis buczakaf z animowaną linią po 180 ms oczekiwania. Znika po zdarzeniu `load` lub po 4 s. Przy ograniczonym ruchu jest pomijany. Podgląd uruchamia `?intro=1`, a `?intro=0` go wyłącza.
 
 | Zmienna CSS | Jasny | Ciemny |
 | --- | --- | --- |
@@ -53,15 +53,17 @@ Stos systemowy to `"Helvetica Neue", Helvetica, Arial, sans-serif`. Wygląd lite
 | --- | --- |
 | `index.html`, `archiwum.html`, `o-mnie.html`, `kontakt.html` | Cztery właściwe strony. Przy zmianie linków menu sprawdź wszystkie cztery. |
 | [css/site.css](css/site.css) | Wspólne kolory, typografia, menu, animacja podpisu i układ mobilny |
-| [css/gallery.css](css/gallery.css) | Galeria, miniatury, powiększenie, filtry i plansza |
-| [css/pages.css](css/pages.css) | Biogram i kontakt |
+| [css/gallery.css](css/gallery.css) | Galeria, miniatury, powiększenie, filtry, okładki albumów i plansza |
+| [css/pages.css](css/pages.css) | Biogram, kontakt i przesuwające się tło zakładki kontaktu |
 | [js/logo.js](js/logo.js) | Osiem wariantów wektorowego podpisu `buczakaf` |
-| [js/intro.js](js/intro.js) | Ekran ładowania z przesuwającymi się podpisami |
+| [js/intro.js](js/intro.js) | Ekran ładowania z napisem buczakaf i animowaną linią |
 | [js/main.js](js/main.js) | Animowany podpis w nagłówku, motyw, tłumaczenia i zmiana języka |
-| [js/photos.js](js/photos.js) i [js/archive.js](js/archive.js) | Dwie osobne listy zdjęć. Każda strona ładuje jedną z nich. |
+| [js/photos.js](js/photos.js) | Lista zdjęć głównego portfolio (koncerty i wydarzenia) |
+| [js/archive.js](js/archive.js) | Lista zdjęć archiwum i dane albumów |
 | [js/selection.js](js/selection.js) | Kategorie głównego portfolio i obsługa adresów z fragmentem |
+| [js/albums.js](js/albums.js) | Lista albumów w archiwum: okładki, tytuły, daty i liczniki zdjęć |
 | [js/layout.js](js/layout.js) | Dobór wysokości rzędów, odstępy i przejścia po filtrowaniu |
-| [js/gallery.js](js/gallery.js) | Filtrowanie archiwum, otwieranie fotografii, sterowanie paskiem miniatur i powiększeniem |
+| [js/gallery.js](js/gallery.js) | Widok albumu i filtr artysty, filtrowanie portfolio, otwieranie fotografii, pasek miniatur, powiększenie i plansza |
 | [js/board.js](js/board.js) | Widok planszy, przeciąganie i skala |
 
 ## Jak zmienić selekcję
@@ -70,7 +72,7 @@ Obecny wybór jest roboczy. Przy porządkowaniu zdjęć patrz na pierwsze dwa rz
 
 1. Uruchom lokalny edytor `Pracownia/Edytor.command`. Nowe zdjęcia JPG dodaj do `Pracownia/Import` i odśwież edytor.
 2. Przypisz zdjęcia do koncertów lub wydarzeń. W widoku Układ ustaw kolejność każdej kategorii.
-3. Kliknij „Zapisz stronę i ZIP”. W `js/photos.js` pole `orders` przechowuje pozycje w kategoriach od zera. Strona główna otwiera koncerty.
+3. Kliknij „Zapisz stronę”. W `js/photos.js` pole `orders` przechowuje pozycje w kategoriach od zera. Strona główna otwiera koncerty.
 4. W zakładce Albumy utwórz album, przypisz zdjęcia i ustaw okładkę. Po zapisie `js/archive.js` zawiera dane albumów i zdjęć. Bezpośredni adres albumu ma postać `archiwum.html#archiwum/rnr`. Puste albumy pozostają w szkicu.
 5. Po zmianie sprawdź wszystkie kategorie, miniatury, powiększenie i powrót do siatki na telefonie i komputerze.
 

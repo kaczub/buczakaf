@@ -103,7 +103,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/22a46e19f94ddfed487fad57-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Larum cz-b",
+    "title": "Larum",
     "key": "nowe:0541",
     "orders": {
       "koncerty": 9
@@ -114,7 +114,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/c24671123437c1efdf2fd2f6-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Larum mix",
+    "title": "Larum",
     "key": "nowe:0531",
     "orders": {
       "koncerty": 10
@@ -125,7 +125,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/7dfab431f4d03f9ce1fc1157-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Larum cz-b",
+    "title": "Larum",
     "key": "nowe:0559",
     "orders": {
       "koncerty": 11
@@ -147,7 +147,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-17-800.webp",
     "width": 1200,
     "height": 800,
-    "title": "9Najlepsze",
+    "title": "Siles",
     "key": "9n:Siles-strona-17.webp",
     "orders": {
       "koncerty": 13
@@ -213,7 +213,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-6-800.webp",
     "width": 1200,
     "height": 800,
-    "title": "9Najlepsze",
+    "title": "Siles",
     "key": "9n:Siles-strona-6.webp",
     "orders": {
       "koncerty": 19
@@ -224,7 +224,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/CzarnyBez-21-800.webp",
     "width": 1200,
     "height": 800,
-    "title": "9Najlepsze",
+    "title": "Czarny Bez",
     "key": "9n:CzarnyBez-21.webp",
     "orders": {
       "koncerty": 20
@@ -235,7 +235,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/StacjaB-25-800.webp",
     "width": 1200,
     "height": 800,
-    "title": "9Najlepsze",
+    "title": "Stacja B",
     "key": "9n:StacjaB-25.webp",
     "orders": {
       "koncerty": 21
@@ -257,7 +257,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/Rapidfire-4-800.webp",
     "width": 1200,
     "height": 1500,
-    "title": "9Najlepsze",
+    "title": "Rapidfire",
     "key": "9n:Rapidfire-4.webp",
     "orders": {
       "koncerty": 23
@@ -279,7 +279,7 @@ const portfolioEntries = [
     "thumb": "images/koncerty/Wszystkie/9Najlepsze/Medeis-50-800.webp",
     "width": 1200,
     "height": 800,
-    "title": "9Najlepsze",
+    "title": "Medeis",
     "key": "9n:Medeis-50.webp",
     "orders": {
       "koncerty": 25
@@ -301,7 +301,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/1505649e097b13c05826790c-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "22.09.2026 Sejmik",
+    "title": "Sejmik",
     "key": "nowe:0038",
     "orders": {
       "wydarzenia": 1
@@ -312,7 +312,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/26057d1bc891405265fc6407-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "22.09.2026 Sejmik",
+    "title": "Sejmik",
     "key": "nowe:0062",
     "orders": {
       "wydarzenia": 2
@@ -323,7 +323,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/9725537c7d12735e05ad6d8a-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0485",
     "orders": {
       "wydarzenia": 3
@@ -345,7 +345,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/cd26f94c89f84c4fce356799-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "22.09.2026 Sejmik",
+    "title": "Sejmik",
     "key": "nowe:0050",
     "orders": {
       "wydarzenia": 5
@@ -356,7 +356,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/eac29fdff564b841c4006739-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "22.09.2026 Sejmik",
+    "title": "Sejmik",
     "key": "nowe:0027",
     "orders": {
       "wydarzenia": 6
@@ -378,7 +378,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/81071ee42ab88ecf27d9f9ed-small.webp",
     "width": 1067,
     "height": 1600,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0489",
     "orders": {
       "wydarzenia": 8
@@ -389,7 +389,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/6a93315e777d7cfec6decd74-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Ryba noc",
+    "title": "Lednica",
     "key": "nowe:0455",
     "orders": {
       "wydarzenia": 9
@@ -411,7 +411,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/6ed9f114cb81e051c920ed62-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0482",
     "orders": {
       "wydarzenia": 11
@@ -422,7 +422,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/4a46adaddc5168e37ee5ea29-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0490",
     "orders": {
       "wydarzenia": 12
@@ -433,7 +433,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/44788d8bc01d5f7dab8cc889-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "22.09.2026 Sejmik",
+    "title": "Sejmik",
     "key": "nowe:0015",
     "orders": {
       "wydarzenia": 13
@@ -466,7 +466,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/26734a6709b2b56e282a52c6-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0468",
     "orders": {
       "wydarzenia": 16
@@ -477,7 +477,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/b700d62a1db2b6ff08441899-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "1 Dzień HSL XXX",
+    "title": "Lednica",
     "key": "nowe:0276",
     "orders": {
       "wydarzenia": 17
@@ -488,7 +488,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/1d155cd514dfbee3611a332f-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Podobóz",
+    "title": "Lednica",
     "key": "nowe:0416",
     "orders": {
       "wydarzenia": 18
@@ -499,7 +499,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/38bc7f566ca08083e46e6d4a-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "TOP 20",
+    "title": "Lednica",
     "key": "nowe:0486",
     "orders": {
       "wydarzenia": 19
@@ -521,7 +521,7 @@ const portfolioEntries = [
     "thumb": "images/portfolio/a62cc1a53b42ff988c04a3d9-small.webp",
     "width": 1600,
     "height": 1067,
-    "title": "Podobóz",
+    "title": "Lednica",
     "key": "nowe:0423",
     "orders": {
       "wydarzenia": 21
