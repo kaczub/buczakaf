@@ -19,7 +19,7 @@ Adresy są względne. Do wiadomości skopiuj adres otwartej kategorii z opubliko
 Surowa, oszczędna oprawa nawiązuje do fotografii koncertowej i niezależnych wydawnictw. Wpływ Kengo Hino widać w ciasnych rzędach i pasku miniatur, Maca Praeda w bocznej nawigacji, a Toshiego Sendy w zmianie układu po wyborze kategorii.
 
 - **Kompozycja.** Piony i poziomy stoją obok siebie w rzędach o wspólnej wysokości. Odstęp wynosi 3 px. Wysokość zależy od proporcji zdjęć i szerokości ekranu. Ostatni rząd może kończyć się wcześniej.
-- **Nawigacja.** Na komputerze lewa kolumna ma szerokość `clamp(170px, 17vw, 270px)`. Zostaje na miejscu podczas przewijania. Do 720 px nagłówek to pasek z podpisem i przyciskiem menu; rozwijane menu zawiera kategorie, „o mnie”, „kontakt” oraz sterowanie planszą, językiem i motywem. Kropka wskazuje aktualną kategorię.
+- **Nawigacja.** Na komputerze lewa kolumna ma szerokość `clamp(170px, 17vw, 270px)`. Zostaje na miejscu podczas przewijania. Do 720 px na stronie głównej pod podpisem widać linki „koncerty” i „wydarzenia”. Menu otwiera pozostałe sekcje i ustawienia. Na podstronach kategorie pozostają w menu. Kropka wskazuje aktualną kategorię.
 - **Kolor.** Kolor wnoszą fotografie. Interfejs używa czerni, bieli i szarości. Kliknięcie półkola zmienia motyw. Przeglądarka zapamiętuje motyw i język PL/EN.
 - **Ruch.** Zdjęcia wchodzą z naprzemiennych stron przez 640 ms. Przy filtrowaniu zachowane kadry przesuwają się na swoje miejsca przez 360 ms. Po wejściu siatka pozostaje nieruchoma. Ustawienie systemowe ograniczające ruch wyłącza animację podpisu i przejścia siatki.
 - **Podgląd.** Kliknięcie otwiera zdjęcie z paskiem miniatur po prawej, na telefonie pod zdjęciem. Kolejne kliknięcie powiększa kadr. Działają strzałki, gest przesunięcia i Escape. Przycisk „← siatka” przywraca miejsce w galerii. „Plansza” to opcjonalny widok z przeciąganiem i zmianą skali.
@@ -51,7 +51,8 @@ Stos systemowy to `"Helvetica Neue", Helvetica, Arial, sans-serif`. Wygląd lite
 
 | Plik | Odpowiedzialność |
 | --- | --- |
-| `index.html`, `archiwum.html`, `o-mnie.html`, `kontakt.html` | Cztery właściwe strony. Przy zmianie linków menu sprawdź wszystkie cztery. |
+| `index.html`, `archiwum.html`, `o-mnie.html`, `kontakt.html`, `ksiega.html` | Pięć stron ze wspólną nawigacją. Przy zmianie menu sprawdź każdą z nich. |
+| `css/guestbook.css`, `js/guestbook.js`, `supabase/guestbook.sql` | Księga gości, licznik wizyt i definicje bazy. SQL służy do konfiguracji Supabase. |
 | [css/site.css](css/site.css) | Wspólne kolory, typografia, menu, animacja podpisu i układ mobilny |
 | [css/gallery.css](css/gallery.css) | Galeria, miniatury, powiększenie, filtry, okładki albumów i plansza |
 | [css/pages.css](css/pages.css) | Biogram, kontakt i przesuwające się tło zakładki kontaktu |
@@ -80,4 +81,10 @@ Obecny wybór jest roboczy. Przy porządkowaniu zdjęć patrz na pierwsze dwa rz
 
 ## Podgląd lokalny
 
-To statyczny HTML, CSS i JavaScript. Otwórz `index.html` w przeglądarce. Do podglądu przez HTTP wystarczą cztery pliki HTML oraz katalogi `css/`, `js/` i `images/`. Przy publikacji zachowaj też `.nojekyll` dla GitHub Pages. Oryginały, prywatne załączniki, narzędzia i szkice pozostają lokalne.
+To statyczny HTML, CSS i JavaScript. Otwórz `index.html` w przeglądarce. Do podglądu przez HTTP potrzebne są wszystkie pliki HTML strony oraz katalogi `css/`, `js/` i `images/`. Przy publikacji zachowaj też `.nojekyll` dla GitHub Pages. Oryginały, prywatne załączniki, narzędzia i szkice pozostają lokalne.
+
+## Kontrola przed publikacją
+
+W katalogu projektu uruchom `node scripts/check-gallery.mjs` (Node.js 22 lub nowszy, bez instalowania pakietów). Skrypt sprawdza kolejność w obu kategoriach, ścieżki WebP, przypisania zdjęć do albumów, liczniki i okładki. Czyta format list generowany przez Pracownię.
+
+Opcja `--unused` wypisuje pliki WebP spoza aktualnych list. Przed przeniesieniem sprawdź też zależności lokalnego edytora, zwłaszcza `Pracownia/archiwum.json` i `Pracownia/Selektor/dane.js`. Skrypt niczego nie usuwa.

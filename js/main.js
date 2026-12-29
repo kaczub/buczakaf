@@ -289,7 +289,7 @@ if (side && menuToggle && siteMenu) {
   menuToggle.addEventListener("click", () => {
     setMenuOpen(!side.classList.contains("menu-open"));
   });
-  siteMenu.addEventListener("click", (event) => {
+  side.addEventListener("click", (event) => {
     if (event.target.closest("a, #mode")) setMenuOpen(false);
   });
   document.addEventListener(

@@ -314,7 +314,30 @@ a.brand svg {
 .skip:focus {
   top: 8px;
 }
+.mobile-categories {
+  display: none;
+}
 @media (max-width: 720px) {
+  body[data-page="home"] .side {
+    flex-wrap: wrap;
+  }
+  body[data-page="home"] .mobile-categories {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: row;
+    gap: 18px;
+    font-size: 14px;
+  }
+  body[data-page="home"] .mobile-categories a {
+    min-height: 44px;
+    outline-offset: -2px;
+  }
+  body[data-page="home"] .menu .nav a[href^="#"] {
+    display: none;
+  }
+  body[data-page="home"] .menu {
+    max-height: calc(100dvh - 100px);
+  }
   a.brand {
     width: 92px;
   }
