@@ -448,4 +448,48 @@ dialog::backdrop {
 @media (max-width: 720px) {
   #albums ul { grid-template-columns: 1fr; gap: 18px; }
   .filters { gap: 6px 12px; }
+  .album {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 0;
+  }
+  .album h3 {
+    grid-column: 1 / -1;
+    margin: 0 10px;
+    font-size: 22px;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+  .album span,
+  .album p {
+    margin: 0;
+    padding: 0;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .album span {
+    grid-column: 1;
+    margin-left: 10px;
+    white-space: nowrap;
+  }
+  .album p {
+    grid-column: 2;
+    margin-right: 10px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .album span + p::before {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 2px;
+    margin: 0 7px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: currentColor;
+  }
 }

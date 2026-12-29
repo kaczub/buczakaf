@@ -7,7 +7,7 @@ for (let row = 0; row < 3; row++) {
     const image = new Image();
     image.alt = "";
     image.decoding = "async";
-    image.src = photo.thumb || `images/portfolio/${photo.id}-small.webp`;
+    image.src = photo.thumb;
     strip.append(image);
   }
   film.append(strip);

@@ -86,11 +86,6 @@ if (albumIndex) {
 const pad = (n) => String(n).padStart(2, "0"),
   reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false },
   isH = () => innerWidth <= 720;
-function normalizePhoto(e) {
-  const src = e.src || (e.id != null ? `images/portfolio/${e.id}.webp` : ""),
-    thumb = e.thumb || (e.id != null ? `images/portfolio/${e.id}-small.webp` : src);
-  return { ...e, title: e.title || "", src, thumb };
-}
 let resizing = false,
   list = [],
   idx = 0,
@@ -224,7 +219,7 @@ function showPhoto(index) {
   fitStrip();
   setIndex(index, { center: true });
 }
-const pictures = (albumIndex ? archiveEntries : portfolioEntries).map(normalizePhoto);
+const pictures = [...(albumIndex ? archiveEntries : portfolioEntries)];
 const photoTiles = new Map();
 for (const p of pictures) {
   const tile = document.createElement("button"),

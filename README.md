@@ -87,4 +87,10 @@ To statyczny HTML, CSS i JavaScript. Otwórz `index.html` w przeglądarce. Do po
 
 W katalogu projektu uruchom `node scripts/check-gallery.mjs` (Node.js 22 lub nowszy, bez instalowania pakietów). Skrypt sprawdza kolejność w obu kategoriach, ścieżki WebP, przypisania zdjęć do albumów, liczniki i okładki. Czyta format list generowany przez Pracownię.
 
-Opcja `--unused` wypisuje pliki WebP spoza aktualnych list. Przed przeniesieniem sprawdź też zależności lokalnego edytora, zwłaszcza `Pracownia/archiwum.json` i `Pracownia/Selektor/dane.js`. Skrypt niczego nie usuwa.
+Opcja `--unused` wypisuje pliki WebP spoza aktualnych list. Opcja `--strict` kończy kontrolę błędem, jeśli są takie pliki. Skrypt niczego nie usuwa.
+
+## Układ zdjęć
+
+W `images/wydarzenia/` każde wydarzenie ma swój folder. Podfoldery artystów są opcjonalne. Przykładowo w `rock-n-ryk-2026/medeis/` plik `001.webp` jest zdjęciem do powiększenia, a `001-small.webp` jego miniaturą. Portfolio i archiwum mogą korzystać z jednej pary. Kolejność na stronie wynika z list JS.
+
+Przed przenoszeniem zdjęć sprawdź także lokalne katalogi Pracowni w `Biblioteka/` i `archiwum.json`. Edytor pamięta ścieżki już opublikowanych plików.

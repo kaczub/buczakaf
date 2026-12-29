@@ -29,6 +29,8 @@ function checkAsset(url) {
 }
 
 for (const photo of [...portfolio, ...archive]) {
+  assert.match(photo.src, /^images\/wydarzenia\/[a-z0-9-]+\/(?:[a-z0-9-]+\/)?\d{3,}\.webp$/);
+  assert.equal(photo.thumb, photo.src.replace(/\.webp$/, "-small.webp"));
   checkAsset(photo.src);
   checkAsset(photo.thumb);
 }
@@ -49,13 +51,16 @@ for (const album of albums) {
   assert(album.id && !ids.has(album.id), "Błędne ID albumu — " + album.id);
   ids.add(album.id);
   const photos = archive.filter(p => p.category === album.id);
+  assert.equal(new Set(photos.map(p => p.src)).size, photos.length, "Duplikat — " + album.id);
   assert.equal(photos.length, album.count, "Błędny licznik — " + album.id);
   checkAsset(album.cover);
   assert(photos.some(p => p.thumb === album.cover), "Okładka spoza albumu — " + album.id);
 }
 for (const photo of archive) assert(ids.has(photo.category), "Brak albumu — " + photo.category);
 
-console.log(`OK — portfolio ${portfolio.length}, archiwum ${archive.length}, albumy ${albums.length}, WebP ${used.size}`);
+const unused = [...files].filter(file => !used.has(file)).sort();
+if (process.argv.includes("--strict")) assert.equal(unused.length, 0, "WebP poza galeriami — " + unused.length);
+console.log(`OK — portfolio ${portfolio.length}, archiwum ${archive.length}, albumy ${albums.length}, zdjęcia ${used.size / 2}, WebP ${used.size}`);
 if (process.argv.includes("--unused")) {
-  for (const file of [...files].sort()) if (!used.has(file)) console.log(file);
+  for (const file of unused) console.log(file);
 }

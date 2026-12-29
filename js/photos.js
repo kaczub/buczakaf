@@ -1,7 +1,7 @@
 const portfolioEntries = [
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-16.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-16-800.webp",
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/015.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/015-small.webp",
     "width": 2000,
     "height": 1334,
     "title": "Siles",
@@ -11,8 +11,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/f66eb0ccb1767ba7054f69fb.webp",
-    "thumb": "images/portfolio/f66eb0ccb1767ba7054f69fb-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/001.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/001-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
@@ -22,8 +22,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/585e372da0b4bc10561f6964.webp",
-    "thumb": "images/portfolio/585e372da0b4bc10561f6964-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/002.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/002-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
@@ -33,8 +33,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/6d18b15014d59c2b0c475358.webp",
-    "thumb": "images/portfolio/6d18b15014d59c2b0c475358-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/001.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/001-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Medeis",
@@ -44,8 +44,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/ab76d7da6c034f32bf201b2e.webp",
-    "thumb": "images/portfolio/ab76d7da6c034f32bf201b2e-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/002.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/002-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Medeis",
@@ -55,8 +55,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/debc9b3e72731732a546c9e8.webp",
-    "thumb": "images/portfolio/debc9b3e72731732a546c9e8-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/003.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/003-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
@@ -66,8 +66,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/18dbb558581bb4563cd75595.webp",
-    "thumb": "images/portfolio/18dbb558581bb4563cd75595-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/004.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/004-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
@@ -77,8 +77,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/FarbenLehre-10.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/FarbenLehre-10-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/001.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/001-small.webp",
     "width": 2000,
     "height": 3000,
     "title": "Farben Lehre",
@@ -88,8 +88,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/e074cfe82956572095145155.webp",
-    "thumb": "images/portfolio/e074cfe82956572095145155-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/005.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/005-small.webp",
     "width": 1067,
     "height": 1600,
     "title": "ResMortis",
@@ -99,8 +99,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/22a46e19f94ddfed487fad57.webp",
-    "thumb": "images/portfolio/22a46e19f94ddfed487fad57-small.webp",
+    "src": "images/wydarzenia/larum/001.webp",
+    "thumb": "images/wydarzenia/larum/001-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Larum",
@@ -110,8 +110,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/c24671123437c1efdf2fd2f6.webp",
-    "thumb": "images/portfolio/c24671123437c1efdf2fd2f6-small.webp",
+    "src": "images/wydarzenia/larum/002.webp",
+    "thumb": "images/wydarzenia/larum/002-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Larum",
@@ -121,8 +121,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/7dfab431f4d03f9ce1fc1157.webp",
-    "thumb": "images/portfolio/7dfab431f4d03f9ce1fc1157-small.webp",
+    "src": "images/wydarzenia/larum/003.webp",
+    "thumb": "images/wydarzenia/larum/003-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Larum",
@@ -132,8 +132,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Img-16.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Img-16-800.webp",
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/video/005-small.webp",
     "width": 2000,
     "height": 1334,
     "title": "Juwenalia Jarosław 2026",
@@ -143,8 +143,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-17.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-17-800.webp",
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/012-small.webp",
     "width": 1200,
     "height": 800,
     "title": "Siles",
@@ -154,8 +154,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/FarbenLehre-25.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/FarbenLehre-25-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/farben-lehre/006-small.webp",
     "width": 2000,
     "height": 1334,
     "title": "Farben Lehre",
@@ -165,8 +165,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1260.webp",
-    "thumb": "images/portfolio/1260-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/resmortis/006-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "ResMortis",
@@ -176,8 +176,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Medeis-43.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Medeis-43-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/medeis/002.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/medeis/002-small.webp",
     "width": 2000,
     "height": 1334,
     "title": "Medeis",
@@ -187,8 +187,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/RnR-Medeis-20.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/RnR-Medeis-20-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/medeis/004.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/medeis/004-small.webp",
     "width": 2000,
     "height": 2500,
     "title": "Medeis",
@@ -198,8 +198,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1218.webp",
-    "thumb": "images/portfolio/1218-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/003.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/003-small.webp",
     "width": 1067,
     "height": 1600,
     "title": "Medeis",
@@ -209,8 +209,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-6.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Siles-strona-6-800.webp",
+    "src": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/014.webp",
+    "thumb": "images/wydarzenia/juwenalia-jaroslaw-2026/siles/014-small.webp",
     "width": 1200,
     "height": 800,
     "title": "Siles",
@@ -220,8 +220,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/CzarnyBez-21.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/CzarnyBez-21-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/czarny-bez/003-small.webp",
     "width": 1200,
     "height": 800,
     "title": "Czarny Bez",
@@ -231,8 +231,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/StacjaB-25.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/StacjaB-25-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/stacja-b/006-small.webp",
     "width": 1200,
     "height": 800,
     "title": "Stacja B",
@@ -242,8 +242,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Tribbs-4.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Tribbs-4-800.webp",
+    "src": "images/wydarzenia/dni-jaroslawia-2026/tribbs/003.webp",
+    "thumb": "images/wydarzenia/dni-jaroslawia-2026/tribbs/003-small.webp",
     "width": 2000,
     "height": 1335,
     "title": "Tribbs",
@@ -253,8 +253,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Rapidfire-4.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Rapidfire-4-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/rapidfire/003.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/rapidfire/003-small.webp",
     "width": 1200,
     "height": 1500,
     "title": "Rapidfire",
@@ -264,8 +264,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1210.webp",
-    "thumb": "images/portfolio/1210-small.webp",
+    "src": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/004.webp",
+    "thumb": "images/wydarzenia/metalheads-for-animals-iii-2026/medeis/004-small.webp",
     "width": 1067,
     "height": 1600,
     "title": "Medeis",
@@ -275,8 +275,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/koncerty/Wszystkie/9Najlepsze/Medeis-50.webp",
-    "thumb": "images/koncerty/Wszystkie/9Najlepsze/Medeis-50-800.webp",
+    "src": "images/wydarzenia/rock-n-ryk-2026/medeis/003.webp",
+    "thumb": "images/wydarzenia/rock-n-ryk-2026/medeis/003-small.webp",
     "width": 1200,
     "height": 800,
     "title": "Medeis",
@@ -286,8 +286,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1341.webp",
-    "thumb": "images/portfolio/1341-small.webp",
+    "src": "images/wydarzenia/lednica-2026/001.webp",
+    "thumb": "images/wydarzenia/lednica-2026/001-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -297,8 +297,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1505649e097b13c05826790c.webp",
-    "thumb": "images/portfolio/1505649e097b13c05826790c-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/001.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/001-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -308,8 +308,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/26057d1bc891405265fc6407.webp",
-    "thumb": "images/portfolio/26057d1bc891405265fc6407-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/015.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/015-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -319,8 +319,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/9725537c7d12735e05ad6d8a.webp",
-    "thumb": "images/portfolio/9725537c7d12735e05ad6d8a-small.webp",
+    "src": "images/wydarzenia/lednica-2026/010.webp",
+    "thumb": "images/wydarzenia/lednica-2026/010-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -330,8 +330,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1132.webp",
-    "thumb": "images/portfolio/1132-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/002.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/002-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -341,8 +341,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/cd26f94c89f84c4fce356799.webp",
-    "thumb": "images/portfolio/cd26f94c89f84c4fce356799-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/003.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/003-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -352,8 +352,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/eac29fdff564b841c4006739.webp",
-    "thumb": "images/portfolio/eac29fdff564b841c4006739-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/004.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/004-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -363,8 +363,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1024.webp",
-    "thumb": "images/portfolio/1024-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/005.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/005-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -374,8 +374,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/81071ee42ab88ecf27d9f9ed.webp",
-    "thumb": "images/portfolio/81071ee42ab88ecf27d9f9ed-small.webp",
+    "src": "images/wydarzenia/lednica-2026/003.webp",
+    "thumb": "images/wydarzenia/lednica-2026/003-small.webp",
     "width": 1067,
     "height": 1600,
     "title": "Lednica",
@@ -385,8 +385,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/6a93315e777d7cfec6decd74.webp",
-    "thumb": "images/portfolio/6a93315e777d7cfec6decd74-small.webp",
+    "src": "images/wydarzenia/lednica-2026/004.webp",
+    "thumb": "images/wydarzenia/lednica-2026/004-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -396,8 +396,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1113.webp",
-    "thumb": "images/portfolio/1113-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/006.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/006-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -407,8 +407,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/6ed9f114cb81e051c920ed62.webp",
-    "thumb": "images/portfolio/6ed9f114cb81e051c920ed62-small.webp",
+    "src": "images/wydarzenia/lednica-2026/011.webp",
+    "thumb": "images/wydarzenia/lednica-2026/011-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -418,8 +418,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/4a46adaddc5168e37ee5ea29.webp",
-    "thumb": "images/portfolio/4a46adaddc5168e37ee5ea29-small.webp",
+    "src": "images/wydarzenia/lednica-2026/013.webp",
+    "thumb": "images/wydarzenia/lednica-2026/013-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -429,8 +429,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/44788d8bc01d5f7dab8cc889.webp",
-    "thumb": "images/portfolio/44788d8bc01d5f7dab8cc889-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/007.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/007-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -440,8 +440,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1325.webp",
-    "thumb": "images/portfolio/1325-small.webp",
+    "src": "images/wydarzenia/lednica-2026/014.webp",
+    "thumb": "images/wydarzenia/lednica-2026/014-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -451,8 +451,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1085.webp",
-    "thumb": "images/portfolio/1085-small.webp",
+    "src": "images/wydarzenia/sejmik-2026/008.webp",
+    "thumb": "images/wydarzenia/sejmik-2026/008-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Sejmik",
@@ -462,8 +462,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/26734a6709b2b56e282a52c6.webp",
-    "thumb": "images/portfolio/26734a6709b2b56e282a52c6-small.webp",
+    "src": "images/wydarzenia/lednica-2026/008.webp",
+    "thumb": "images/wydarzenia/lednica-2026/008-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -473,8 +473,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/b700d62a1db2b6ff08441899.webp",
-    "thumb": "images/portfolio/b700d62a1db2b6ff08441899-small.webp",
+    "src": "images/wydarzenia/lednica-2026/017.webp",
+    "thumb": "images/wydarzenia/lednica-2026/017-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -484,8 +484,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1d155cd514dfbee3611a332f.webp",
-    "thumb": "images/portfolio/1d155cd514dfbee3611a332f-small.webp",
+    "src": "images/wydarzenia/lednica-2026/018.webp",
+    "thumb": "images/wydarzenia/lednica-2026/018-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -495,8 +495,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/38bc7f566ca08083e46e6d4a.webp",
-    "thumb": "images/portfolio/38bc7f566ca08083e46e6d4a-small.webp",
+    "src": "images/wydarzenia/lednica-2026/006.webp",
+    "thumb": "images/wydarzenia/lednica-2026/006-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -506,8 +506,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1500.webp",
-    "thumb": "images/portfolio/1500-small.webp",
+    "src": "images/wydarzenia/lednica-2026/015.webp",
+    "thumb": "images/wydarzenia/lednica-2026/015-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -517,8 +517,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/a62cc1a53b42ff988c04a3d9.webp",
-    "thumb": "images/portfolio/a62cc1a53b42ff988c04a3d9-small.webp",
+    "src": "images/wydarzenia/lednica-2026/009.webp",
+    "thumb": "images/wydarzenia/lednica-2026/009-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
@@ -528,8 +528,8 @@ const portfolioEntries = [
     }
   },
   {
-    "src": "images/portfolio/1504.webp",
-    "thumb": "images/portfolio/1504-small.webp",
+    "src": "images/wydarzenia/lednica-2026/016.webp",
+    "thumb": "images/wydarzenia/lednica-2026/016-small.webp",
     "width": 1600,
     "height": 1067,
     "title": "Lednica",
