@@ -2,6 +2,7 @@
 <html lang="pl">
   <head>
     <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, noimageindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>buczakaf</title>
     <meta name="description" content="Fotograf koncertowy i reportażowy" />
@@ -24,16 +25,16 @@
     <link rel="canonical" href="https://kaczub.github.io/buczakaf/" />
     <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
     <script src="js/theme.js"></script>
-    <link rel="stylesheet" href="css/site.css?v=3" />
-    <link rel="stylesheet" href="css/gallery.css?v=events3" />
+    <link rel="stylesheet" href="css/site.css?v=categories1" />
+    <link rel="stylesheet" href="css/gallery.css?v=events4" />
   </head>
   <body data-page="home">
-    <script src="js/logo.js"></script>
-    <script src="js/intro.js?v=2"></script>
+    <script src="js/logo.js?v=2"></script>
+    <script src="js/intro.js?v=compact9"></script>
     <a class="skip" href="#main" data-i18n="skipToContent">Przejdź do treści</a>
     <div class="app">
       <header class="side">
-        <a class="brand" href="index.html" aria-label="buczakaf">buczakaf</a>
+        <a class="brand" href="./" aria-label="buczakaf">buczakaf</a>
         <button
           class="menu-toggle"
           type="button"
@@ -45,14 +46,14 @@
         </button>
         <div class="menu" id="site-menu">
           <nav class="nav" aria-label="Portfolio">
-            <a href="#koncerty" data-i18n="concerts">koncerty</a>
-            <a href="#wydarzenia" data-i18n="events">wydarzenia</a>
-            <a href="archiwum.html" data-i18n="archive">archiwum</a>
+            <a href="koncerty/" data-category="koncerty" data-i18n="concerts">koncerty</a>
+            <a href="wydarzenia/" data-category="wydarzenia" data-i18n="events">wydarzenia</a>
+            <a href="archiwum/" data-i18n="archive">archiwum</a>
           </nav>
           <div class="meta">
-            <a href="o-mnie.html" data-i18n="navAbout">o mnie</a>
-            <a href="kontakt.html" data-i18n="navContact">kontakt</a>
-            <a href="ksiega.html" data-i18n="guestBook">księga gości</a>
+            <a href="o-mnie/" data-i18n="navAbout">o mnie</a>
+            <a href="kontakt/" data-i18n="navContact">kontakt</a>
+            <a href="ksiega/" data-i18n="guestBook">księga gości</a>
             <div class="controls">
               <button id="mode">plansza</button>
               <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
@@ -61,12 +62,20 @@
           </div>
         </div>
         <nav class="nav mobile-categories" aria-label="Portfolio">
-          <a href="#koncerty" data-i18n="concerts">koncerty</a>
-          <a href="#wydarzenia" data-i18n="events">wydarzenia</a>
+          <a href="koncerty/" data-category="koncerty" data-i18n="concerts">koncerty</a>
+          <a href="wydarzenia/" data-category="wydarzenia" data-i18n="events">wydarzenia</a>
         </nav>
       </header>
       <main class="sheet" id="main" aria-label="Portfolio" tabindex="-1">
         <div id="rows"></div>
+        <footer class="portfolio-footer">
+          <div class="footer-links">
+            <a href="https://instagram.com/buczakaf" target="_blank" rel="noopener">instagram ↗</a>
+            <a href="kontakt/"><span data-i18n="navContact">kontakt</span> ↗</a>
+            <button type="button">↑ <span data-i18n="backToTop">góra</span></button>
+          </div>
+          <small>© 2026</small>
+        </footer>
       </main>
       <section id="board" hidden>
         <div id="plane"></div>
@@ -108,11 +117,19 @@
     </dialog>
 
     <script src="js/photos.js?v=events2"></script>
-    <script src="js/selection.js"></script>
-    <script src="js/main.js?v=9"></script>
-    <script src="js/guestbook.js?v=4"></script>
-    <script src="js/layout.js"></script>
+    <script src="js/selection.js?v=categories1"></script>
+    <script src="js/main.js?v=categories1"></script>
+    <script src="js/guestbook.js?v=routes1"></script>
+    <script src="js/layout.js?v=2"></script>
     <script src="js/board.js"></script>
-    <script src="js/gallery.js?v=events3"></script>
+    <script src="js/load-photo.js"></script>
+    <script src="js/gallery.js?v=categories1"></script>
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/nav-motion.js"></script>
+    <div id="controller" hidden></div>
+    <script src="js/vendor/react.production.min.js"></script>
+    <script src="js/vendor/react-dom.production.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/controller.js"></script>
   </body>
 </html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, noimageindex">
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archiwum | buczakaf</title>
+    <meta name="description" content="Przeglądaj albumy z koncertów, festiwali i innych wydarzeń." />
+    <meta property="og:description" content="Przeglądaj albumy z koncertów, festiwali i innych wydarzeń." />
+    <meta name="twitter:description" content="Przeglądaj albumy z koncertów, festiwali i innych wydarzeń." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="buczakaf" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Archiwum | buczakaf" />
+    <meta property="og:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
+    <meta property="og:url" content="https://kaczub.github.io/buczakaf/archiwum/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Archiwum | buczakaf" />
+    <meta name="twitter:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
+    <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
+    <link rel="canonical" href="https://kaczub.github.io/buczakaf/archiwum/" />
+    <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/site.css?v=categories1" />
+    <link rel="stylesheet" href="css/gallery.css?v=events4" />
+  </head>
+  <body data-page="archive">
+    <script src="js/logo.js?v=2"></script>
+    <script src="js/intro.js?v=static7"></script>
+    <a class="skip" href="archiwum/#main" data-i18n="skipToContent">Przejdź do treści</a>
+    <div class="app">
+      <header class="side">
+        <a class="brand" href="./" aria-label="buczakaf">buczakaf</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="menu" id="site-menu">
+          <nav class="nav" aria-label="Portfolio">
+            <a href="koncerty/" data-category="koncerty" data-i18n="concerts">koncerty</a>
+            <a href="wydarzenia/" data-category="wydarzenia" data-i18n="events">wydarzenia</a>
+            <a aria-current="page" href="archiwum/" data-i18n="archive">archiwum</a>
+          </nav>
+          <div class="meta">
+            <a href="o-mnie/" data-i18n="navAbout">o mnie</a>
+            <a href="kontakt/" data-i18n="navContact">kontakt</a>
+            <a href="ksiega/" data-i18n="guestBook">księga gości</a>
+            <div class="controls">
+              <button id="mode">plansza</button>
+              <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
+              <button class="theme" id="theme" aria-label="Przełącz motyw"></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="sheet" id="main" aria-label="Portfolio" tabindex="-1">
+        <div id="albums"></div>
+        <div class="filters" hidden>
+          <a href="archiwum/#archiwum" data-i18n="backAlbums">← albumy</a>
+          <strong id="albumName"></strong>
+          <select id="artist" aria-label="Artysta" data-i18n-aria-label="artistNavLabel">
+            <option value="" data-i18n="everyArtist">Wszyscy artyści</option>
+          </select>
+        </div>
+        <div id="rows"></div>
+      </main>
+      <section id="board" hidden>
+        <div id="plane"></div>
+        <footer>
+          <span id="hint" data-i18n="drag">przeciągnij</span
+          ><button id="minus" data-i18n-aria-label="minus">−</button
+          ><button id="plus" data-i18n-aria-label="plus">+</button>
+        </footer>
+      </section>
+    </div>
+    <dialog id="viewer" data-i18n-aria-label="lightboxLabel" aria-label="Przeglądanie zdjęć">
+      <button id="back" data-i18n="grid">← siatka</button>
+      <section class="stage" id="stage">
+        <div class="shot">
+          <img id="photo" alt="" hidden />
+        </div>
+        <div class="cap">
+          <span class="title" id="title"></span><span class="count" id="count">00 / 00</span>
+        </div>
+        <button
+          class="arrow prev"
+          id="prev"
+          type="button"
+          data-i18n-aria-label="lightboxPrevLabel"
+          aria-label="Poprzednie zdjęcie"
+        >
+          ←</button
+        ><button
+          class="arrow next"
+          id="next"
+          type="button"
+          data-i18n-aria-label="lightboxNextLabel"
+          aria-label="Następne zdjęcie"
+        >
+          →
+        </button>
+      </section>
+      <aside class="rail" id="rail" data-i18n-aria-label="thumbnails" aria-label="Miniatury zdjęć"></aside>
+    </dialog>
+
+    <script src="js/main.js?v=categories1"></script>
+    <script src="js/guestbook.js?v=routes1"></script>
+    <script src="js/archive.js?v=events2"></script>
+    <script src="js/albums.js?v=routes1"></script>
+    <script src="js/layout.js?v=2"></script>
+    <script src="js/board.js"></script>
+    <script src="js/load-photo.js"></script>
+    <script src="js/gallery.js?v=categories1"></script>
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/nav-motion.js"></script>
+    <div id="controller" hidden></div>
+    <script src="js/vendor/react.production.min.js"></script>
+    <script src="js/vendor/react-dom.production.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/controller.js"></script>
+  </body>
+</html>

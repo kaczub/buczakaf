@@ -141,6 +141,7 @@
   min-width: 0;
 }
 .reach h1 {
+  text-transform: none;
   font-size: clamp(2.4rem, 6vw, 5.5rem);
   letter-spacing: -0.055em;
   line-height: 1.04;
@@ -228,3 +229,37 @@
 .info .about-cta a:hover {
   text-decoration-color: currentColor;
 }
+.info a[data-preview] {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.info a[data-preview]:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.preview {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  width: min(320px, 100vw - 24px, 68vh);
+  aspect-ratio: 1.95;
+  border-radius: 20px;
+  border: 1px solid #333;
+  background: radial-gradient(ellipse at 40% 40%, #24282b, #0b0c0e);
+  box-shadow: 0 12px 36px #0003;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 150ms, transform 180ms, visibility 150ms;
+}
+.preview.visible { visibility: visible; opacity: 1; transform: none; }
+.preview::after {
+  content: "";
+  position: absolute;
+  left: var(--arrow);
+  top: 100%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #222;
+}
+.preview.below::after { top: auto; bottom: 100%; transform: translateX(-50%) rotate(180deg); }
+.preview img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.preview.illustration img { object-fit: contain; }

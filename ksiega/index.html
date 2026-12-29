@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, noimageindex">
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Księga gości | buczakaf</title>
+    <meta name="description" content="Przeczytaj wpisy gości portfolio buczakaf lub zostaw własną wiadomość." />
+    <meta property="og:description" content="Przeczytaj wpisy gości portfolio buczakaf lub zostaw własną wiadomość." />
+    <meta name="twitter:description" content="Przeczytaj wpisy gości portfolio buczakaf lub zostaw własną wiadomość." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="buczakaf" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="Księga gości | buczakaf" />
+    <meta property="og:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
+    <meta property="og:url" content="https://kaczub.github.io/buczakaf/ksiega/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Księga gości | buczakaf" />
+    <meta name="twitter:image:alt" content="Biały odręczny podpis buczakaf na czarnym tle." />
+    <meta name="twitter:image" content="https://kaczub.github.io/buczakaf/images/og-image.jpg?v=4" />
+    <link rel="canonical" href="https://kaczub.github.io/buczakaf/ksiega/" />
+    <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/site.css?v=categories1" />
+    <link rel="stylesheet" href="css/pages.css?v=routes1" />
+    <link rel="stylesheet" href="css/guestbook.css?v=routes1" />
+  </head>
+  <body data-page="guestbook">
+    <script src="js/logo.js?v=2"></script>
+    <script src="js/intro.js?v=static7"></script>
+    <a class="skip" href="ksiega/#main" data-i18n="skipToContent">Przejdź do treści</a>
+    <div class="app">
+      <header class="side">
+        <a class="brand" href="./" aria-label="buczakaf">buczakaf</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          aria-label="Menu"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="menu" id="site-menu">
+          <nav class="nav" aria-label="Portfolio">
+            <a href="koncerty/" data-category="koncerty" data-i18n="concerts">koncerty</a>
+            <a href="wydarzenia/" data-category="wydarzenia" data-i18n="events">wydarzenia</a>
+            <a href="archiwum/" data-i18n="archive">archiwum</a>
+          </nav>
+          <div class="meta">
+            <a href="o-mnie/" data-i18n="navAbout">o mnie</a>
+            <a href="kontakt/" data-i18n="navContact">kontakt</a>
+            <a aria-current="page" href="ksiega/" data-i18n="guestBook">księga gości</a>
+            <div class="controls">
+              <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
+              <button class="theme" id="theme" aria-label="Przełącz motyw"></button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="info" id="main" tabindex="-1">
+        <div class="book">
+          <h1><span data-i18n="guestBook">księga gości</span></h1>
+          <details>
+            <summary data-i18n="signBook">zostaw wpis</summary>
+            <form id="guest-form" method="post">
+              <label><span data-i18n="author">imię lub pseudonim</span>
+                <input name="name" required maxlength="40" autocomplete="nickname">
+              </label>
+              <label><span data-i18n="message">wiadomość</span>
+                <textarea name="message" rows="4" required maxlength="500"></textarea>
+              </label>
+              <input name="website" hidden tabindex="-1" autocomplete="off">
+              <small data-i18n="moderation">Wpis pojawi się po zatwierdzeniu.</small>
+              <button type="submit" data-i18n="submitEntry">wyślij</button>
+            </form>
+          </details>
+          <p id="feedback" role="status"></p>
+          <div id="entries"></div>
+          <button type="button" id="more" hidden data-i18n="moreEntries">starsze wpisy</button>
+          <footer class="book-stats">
+            <span id="entry-count"></span>
+            <span id="visits" hidden></span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <script src="js/main.js?v=categories1"></script>
+    <script src="js/guestbook.js?v=routes1"></script>
+    <div id="controller" hidden></div>
+    <script src="js/vendor/react.production.min.js"></script>
+    <script src="js/vendor/react-dom.production.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/controller.js"></script>
+  </body>
+</html>

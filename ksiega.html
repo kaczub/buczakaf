@@ -1,77 +1,8 @@
 <!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Księga gości | buczakaf</title>
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" type="image/png" href="images/favicon.png?v=3" sizes="256x256" />
-    <script src="js/theme.js"></script>
-    <link rel="stylesheet" href="css/site.css?v=3" />
-    <link rel="stylesheet" href="css/pages.css?v=4" />
-    <link rel="stylesheet" href="css/guestbook.css?v=3" />
-  </head>
-  <body data-page="guestbook">
-    <script src="js/logo.js"></script>
-    <script src="js/intro.js?v=2"></script>
-    <a class="skip" href="#main" data-i18n="skipToContent">Przejdź do treści</a>
-    <div class="app">
-      <header class="side">
-        <a class="brand" href="index.html" aria-label="buczakaf">buczakaf</a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-controls="site-menu"
-          aria-expanded="false"
-          aria-label="Menu"
-        >
-          <span aria-hidden="true"></span>
-        </button>
-        <div class="menu" id="site-menu">
-          <nav class="nav" aria-label="Portfolio">
-            <a href="index.html#koncerty" data-i18n="concerts">koncerty</a>
-            <a href="index.html#wydarzenia" data-i18n="events">wydarzenia</a>
-            <a href="archiwum.html" data-i18n="archive">archiwum</a>
-          </nav>
-          <div class="meta">
-            <a href="o-mnie.html" data-i18n="navAbout">o mnie</a>
-            <a href="kontakt.html" data-i18n="navContact">kontakt</a>
-            <a aria-current="page" href="ksiega.html" data-i18n="guestBook">księga gości</a>
-            <div class="controls">
-              <button id="lang" data-i18n-aria-label="langSwitcherLabel">en</button>
-              <button class="theme" id="theme" aria-label="Przełącz motyw"></button>
-            </div>
-          </div>
-        </div>
-      </header>
-      <main class="info" id="main" tabindex="-1">
-        <div class="book">
-          <h1><span data-i18n="guestBook">księga gości</span></h1>
-          <details>
-            <summary data-i18n="signBook">zostaw wpis</summary>
-            <form id="guest-form" method="post">
-              <label><span data-i18n="author">imię lub pseudonim</span>
-                <input name="name" required maxlength="40" autocomplete="nickname">
-              </label>
-              <label><span data-i18n="message">wiadomość</span>
-                <textarea name="message" rows="4" required maxlength="500"></textarea>
-              </label>
-              <input name="website" hidden tabindex="-1" autocomplete="off">
-              <small data-i18n="moderation">Wpis pojawi się po zatwierdzeniu.</small>
-              <button type="submit" data-i18n="submitEntry">wyślij</button>
-            </form>
-          </details>
-          <p id="feedback" role="status"></p>
-          <div id="entries"></div>
-          <button type="button" id="more" hidden data-i18n="moreEntries">starsze wpisy</button>
-          <footer class="book-stats">
-            <span id="entry-count"></span>
-            <span id="visits" hidden></span>
-          </footer>
-        </div>
-      </main>
-    </div>
-    <script src="js/main.js?v=9"></script>
-    <script src="js/guestbook.js?v=4"></script>
-  </body>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, noimageindex">
+  <title>Przekierowanie</title>
+  <script>location.replace("ksiega/" + location.search + location.hash)</script>
+  <a href="ksiega/">Przejdź do strony</a>
 </html>

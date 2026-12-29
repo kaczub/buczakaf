@@ -1,6 +1,10 @@
 const translations = {
-  archive: { metaTitle: { pl: "Archiwum | buczakaf", en: "Archive | buczakaf" } },
+  archive: {
+    metaDescription: { pl: "Przeglądaj albumy z koncertów, festiwali i innych wydarzeń.", en: "Browse photo albums from concerts, festivals and other events." },
+    metaTitle: { pl: "Archiwum | buczakaf", en: "Archive | buczakaf" },
+  },
   guestbook: {
+    metaDescription: { pl: "Przeczytaj wpisy gości portfolio buczakaf lub zostaw własną wiadomość.", en: "Read the buczakaf guestbook or leave a message." },
     metaTitle: { pl: "Księga gości | buczakaf", en: "Guestbook | buczakaf" },
     signBook: { pl: "zostaw wpis", en: "leave a message" },
     author: { pl: "imię lub pseudonim", en: "name or nickname" },
@@ -27,10 +31,19 @@ const translations = {
     langSwitcherLabel: { pl: "Przełącznik języka", en: "Language switcher" },
     lightboxPrevLabel: { pl: "Poprzednie", en: "Previous" },
     lightboxNextLabel: { pl: "Następne", en: "Next" },
+    backToTop: { pl: "góra", en: "top" },
     navContact: { pl: "Kontakt", en: "Contact" },
     skipToContent: { pl: "Przejdź do treści", en: "Skip to content" },
     artistNavLabel: { pl: "Artyści", en: "Artists" },
     lightboxLabel: { pl: "Podgląd zdjęcia", en: "Image viewer" },
+  },
+  koncerty: {
+    metaTitle: { pl: document.title, en: "Concerts | buczakaf" },
+    metaDescription: { pl: document.querySelector('meta[name="description"]')?.content, en: "Selected concert and festival photographs by buczakaf." },
+  },
+  wydarzenia: {
+    metaTitle: { pl: document.title, en: "Events | buczakaf" },
+    metaDescription: { pl: document.querySelector('meta[name="description"]')?.content, en: "Selected event photography by buczakaf." },
   },
   home: {
     metaDescription: {
@@ -108,7 +121,7 @@ const translations = {
   },
 };
 
-const pageKey = document.body?.dataset.page;
+const pageKey = document.body.dataset.category || document.body.dataset.page;
 let preferredLang = "pl";
 try {
   if (localStorage.getItem("site-lang") === "en") preferredLang = "en";
@@ -167,12 +180,7 @@ function applyLanguage(lang) {
   document.dispatchEvent(new CustomEvent("site:langchange"));
 }
 const brand = document.querySelector(".brand");
-brand.innerHTML = `
-  <svg aria-hidden="true" viewBox="0 0 350 126">
-    <g class="signature" style="--frame:0">${LOGO_MARKS[0]}</g>
-    <g class="signature" style="--frame:1" transform="translate(-12 1) scale(1.11 .98)">${LOGO_MARKS[2]}</g>
-    <g class="signature" style="--frame:2" transform="translate(-3 -2) scale(1.02 1.04)">${LOGO_MARKS[6]}</g>
-  </svg>`;
+brand.innerHTML = LOGO_SVG;
 const themeButton = document.getElementById("theme");
 function syncTheme() {
   const dark = document.documentElement.dataset.theme === "dark";
@@ -309,28 +317,3 @@ if (side && menuToggle && siteMenu) {
   else if (mobileLayout.addListener) mobileLayout.addListener(handleLayoutChange);
   window.addEventListener("resize", handleLayoutChange);
 }
-
-// Keep fragment filters and modified clicks native. Only the content fades out.
-let leavingPage;
-document.addEventListener("click", (event) => {
-  if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
-      event.shiftKey || event.altKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const link = event.target.closest("a[href]");
-  if (!link || link.target || link.hasAttribute("download") ||
-      link.origin !== location.origin || link.protocol !== location.protocol ||
-      link.pathname === location.pathname || !link.pathname.endsWith(".html")) return;
-  const content = document.querySelector(".app > main:not([hidden]), #board:not([hidden])");
-  if (!content?.animate) return;
-  event.preventDefault();
-  leavingPage?.cancel();
-  const destination = link.href;
-  leavingPage = content.animate(
-    [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-10px)" }],
-    { duration: 170, easing: "ease-in", fill: "forwards" },
-  );
-  leavingPage.onfinish = () => location.assign(destination);
-});
-window.addEventListener("pageshow", () => {
-  leavingPage?.cancel();
-  leavingPage = null;
-});

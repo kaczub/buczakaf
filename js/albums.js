@@ -10,10 +10,10 @@ function renderAlbums(container, albums) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.className = "album";
-    link.href = `#archiwum/${album.id}`;
+    link.href = `archiwum/#archiwum/${album.id}`;
 
     const cover = document.createElement("img");
-    cover.src = album.cover;
+    loadPhoto(cover, album.cover);
     cover.alt = "";
 
     const title = document.createElement("h3");

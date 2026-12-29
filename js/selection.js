@@ -19,6 +19,14 @@ function decodeFragment(hash) {
   }
 }
 
+// Returns a known category from the final pathname segment, if present.
+function categoryFromPath(pathname) {
+  if (typeof pathname !== "string") return "";
+  const path = pathname.replace(/\/(?:index\.html)?$/i, "");
+  const category = decodeFragment(path.slice(path.lastIndexOf("/") + 1));
+  return CATEGORIES.has(category) ? category : "";
+}
+
 function selectPhotos(entries, hash) {
   const photos = Array.isArray(entries) ? entries : [];
   const fragment = decodeFragment(hash);

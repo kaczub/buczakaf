@@ -1,3 +1,19 @@
+function slideTile(el, row, j, cw) {
+  const dx = (row % 2 ? 1 : -1) * cw * 0.21;
+  el._lrA = el.animate?.(
+    [
+      { transform: `translateX(${dx}px)`, opacity: 0 },
+      { transform: "translateX(0)", opacity: 1 },
+    ],
+    {
+      duration: 640,
+      delay: Math.min(row, 5) * 55 + j * 18,
+      easing: "cubic-bezier(.2,.8,.2,1)",
+      fill: "backwards",
+    },
+  );
+}
+
 function layoutRows(container, items) {
   const GAP = 3,
     reduce = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -67,19 +83,7 @@ function layoutRows(container, items) {
           );
         }
       } else if (animate) {
-        const dx = (row % 2 ? 1 : -1) * cw * 0.21;
-        el._lrA = el.animate?.(
-          [
-            { transform: `translateX(${dx}px)`, opacity: 0 },
-            { transform: "translateX(0)", opacity: 1 },
-          ],
-          {
-            duration: 640,
-            delay: Math.min(row, 5) * 55 + j * 18,
-            easing: "cubic-bezier(.2,.8,.2,1)",
-            fill: "backwards",
-          },
-        );
+        slideTile(el, row, j, cw);
       }
       x += w + GAP;
     }

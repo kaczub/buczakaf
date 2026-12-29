@@ -53,7 +53,15 @@ if (mode) {
 function selectArchive(items) {
   const [, id, artist] = location.hash.startsWith("#archiwum/") ? location.hash.split("/") : [];
   const album = archiveAlbums.find(a => a.id === id);
+  const entering = albumIndex.hidden || !activeCat;
   albumIndex.hidden = Boolean(album);
+  if (!album && entering && !reduce.matches) {
+    const columns = isH() ? 2 : 4;
+    const width = albumIndex.clientWidth;
+    albumIndex.querySelectorAll("li").forEach((el, i) => {
+      slideTile(el, Math.floor(i / columns), i % columns, width);
+    });
+  }
   filters.hidden = !album;
   mode.hidden = !album;
   if (!album) return { category: "archive", photos: [] };
@@ -215,10 +223,17 @@ new ResizeObserver(() => {
 }).observe(rows.parentElement);
 function render(animate) {
   if (!albumIndex && /^#archiwum(?:\/|$)/.test(location.hash)) {
-    location.replace("archiwum.html" + location.hash);
+    location.replace(new URL("archiwum/" + location.search + location.hash, document.baseURI));
     return;
   }
-  const out = albumIndex ? selectArchive(pictures) : selectPhotos(pictures, location.hash);
+  if (!albumIndex) {
+    const legacy = decodeFragment(location.hash);
+    if (CATEGORIES.has(legacy)) {
+      location.replace(new URL(legacy + "/" + location.search, document.baseURI));
+      return;
+    }
+  }
+  const out = albumIndex ? selectArchive(pictures) : selectPhotos(pictures, categoryFromPath(location.pathname));
   const cat = out.category;
   if (animate && cat === activeCat) return;
   activeCat = cat;
@@ -235,7 +250,7 @@ function render(animate) {
   pictures.forEach((p, i) => {
     const tile = rows.children[i];
     tile.hidden = !list.includes(p);
-    if (!tile.hidden && !tile.firstChild.hasAttribute("src")) tile.firstChild.src = p.thumb;
+    if (!tile.hidden && !tile.firstChild.hasAttribute("src")) loadPhoto(tile.firstChild, p.thumb);
   });
   mode.disabled = !list.length;
   if (!list.length && !board.hidden) {
@@ -251,8 +266,8 @@ function render(animate) {
     lastScroll = 0;
     refreshBoard();
   }
-  if (!albumIndex) document.querySelectorAll('.nav a[href^="#"]').forEach((a) => {
-    const on = decodeFragment(a.hash) === cat;
+  if (!albumIndex) document.querySelectorAll('.nav a[data-category]').forEach((a) => {
+    const on = a.dataset.category === cat;
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   scrollLock = false;
@@ -307,31 +322,22 @@ stage.addEventListener(
   },
   { passive: false },
 );
-function addSwipe(el) {
-  let x = 0,
-    y = 0;
-  el.addEventListener(
-    "touchstart",
-    (e) => {
-      const t = e.changedTouches[0];
-      x = t.clientX;
-      y = t.clientY;
-    },
-    { passive: true },
-  );
-  el.addEventListener(
-    "touchend",
-    (e) => {
-      const t = e.changedTouches[0],
-        dx = t.clientX - x,
-        dy = t.clientY - y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 45) return;
-      step(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : -1) : dy < 0 ? 1 : -1);
-    },
-    { passive: true },
-  );
-}
-addSwipe(stage);
+let swipeStart;
+stage.addEventListener("touchstart", (event) => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+stage.addEventListener("touchcancel", () => { swipeStart = null; });
+stage.addEventListener("touchend", (event) => {
+  const start = swipeStart;
+  swipeStart = null;
+  if (!start || event.touches.length || !viewer.open) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  else if (dy >= 80 && dy > Math.abs(dx) * 1.3) viewer.close();
+  else if (dy <= -45 && -dy > Math.abs(dx)) step(1);
+}, { passive: true });
 $("prev").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
 addEventListener("keydown", (e) => {

@@ -67,7 +67,7 @@
 }
 
 .book article time { margin-left: auto; }
-.entry-number, .book article time {
+.book article time {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
   font-size: .75rem;

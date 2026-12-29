@@ -343,7 +343,7 @@
     });
   }
 
-  function buildEntry(entry, index) {
+  function buildEntry(entry) {
     var article = document.createElement('article');
     var header = document.createElement('header');
     var name = document.createElement('strong');
@@ -354,12 +354,6 @@
     time.dateTime = iso;
     time.textContent = formatDate(iso);
 
-    if (state.total != null) {
-      var num = document.createElement('span');
-      num.className = 'entry-number';
-      num.textContent = String(state.total - index).padStart(3, '0');
-      header.appendChild(num);
-    }
     header.appendChild(name);
     header.appendChild(time);
 
@@ -376,8 +370,8 @@
     entriesEl.textContent = '';
     var count = document.getElementById('entry-count');
     count.textContent = state.total == null ? '' : (lang === 'pl' ? 'wpisy: ' : 'entries: ') + formatNumber(state.total);
-    state.entries.forEach(function (entry, index) {
-      entriesEl.appendChild(buildEntry(entry, index));
+    state.entries.forEach(function (entry) {
+      entriesEl.appendChild(buildEntry(entry));
     });
 
     var statusKey = null;

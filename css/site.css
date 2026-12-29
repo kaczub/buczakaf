@@ -245,17 +245,17 @@ a.brand {
   display: inline-flex;
   width: 130px;
 }
-a.brand svg {
+.brand-mark {
   width: 100%;
   height: auto;
   display: block;
   fill: currentColor;
 }
-.brand .signature:not(:first-child) {
+.brand-mark .signature:not(:first-child) {
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brand .signature {
+  .brand-mark .signature {
     animation: brand-loop 660ms step-end infinite;
     animation-delay: calc(var(--frame) * 220ms);
   }
@@ -332,7 +332,7 @@ a.brand svg {
     min-height: 44px;
     outline-offset: -2px;
   }
-  body[data-page="home"] .menu .nav a[href^="#"] {
+  body[data-page="home"] .menu .nav a[data-category] {
     display: none;
   }
   body[data-page="home"] .menu {
@@ -360,7 +360,7 @@ a.brand svg {
   }
   .menu {
     position: absolute;
-    top: calc(100% + 1px);
+    top: 100%;
     left: 0;
     right: 0;
     z-index: 1;
@@ -380,6 +380,26 @@ a.brand svg {
       opacity 0.18s ease,
       transform 0.18s ease,
       visibility 0s linear 0.18s;
+  }
+  .app::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    background: rgb(0 0 0 / 14%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: opacity 180ms ease;
+  }
+  .app:has(.side.menu-open)::after {
+    pointer-events: auto;
+    opacity: 1;
+    touch-action: none;
+  }
+  .side.menu-open {
+    border-color: var(--bg);
   }
   .side.menu-open .menu {
     visibility: visible;
@@ -448,20 +468,44 @@ a.brand svg {
 }
 .intro-done { opacity: 0; }
 .intro-name {
-  font: 700 clamp(46px, 8vw, 106px)/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: -0.065em;
+  width: min(64vw, 300px);
 }
-.intro-line {
+.intro-name svg {
   display: block;
-  height: 2px;
-  margin: 0.13em 0 0 0.055em;
-  background: currentColor;
-  transform-origin: left;
-  animation: expose 1.15s ease-in-out infinite alternate;
+  width: 100%;
 }
-@keyframes expose {
-  from { transform: scaleX(.08); }
-  to { transform: scaleX(1); }
+.portfolio-footer {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 90px;
+  text-transform: lowercase;
+  font-size: 13px;
+}
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer-links > * {
+  padding: 10px 0;
+}
+.footer-links > :hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.portfolio-footer small {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-transform: none;
+  color: var(--muted);
+  font: 11px Menlo, monospace;
+}
+.portfolio-footer small .brand-mark {
+  width: 54px;
+  color: var(--fg);
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -475,10 +519,23 @@ a.brand svg {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .app > main {
+  .app > main:not(.sheet) {
     animation: page-in 360ms ease-out;
   }
   @keyframes page-in {
     from { opacity: 0; transform: translateY(14px); }
   }
+}
+
+.moving-dot { position: relative; }
+.moving-dot a::before { visibility: hidden; }
+.nav-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fg);
+  pointer-events: none;
 }
